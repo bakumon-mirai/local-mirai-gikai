@@ -587,8 +587,10 @@ B と C は「どちらも議案本文が取れない」が、**会議録の提�
 ### おすすめのトップ構成・パーツ候補（仮案）
 
 - **トップページの型（`homeLayout`）:** `"bills"`（議案中心） または `"archive"`（議事録・活動中心）
-- **オンにするパーツ候補（`features`）:** `bills` / `showFactionStances` / `generalQuestions` / `committeeMinutes` / `pressConferences` / `search` / `aiChat`（LLM API キー設定時）
+- **議案中心時の会期表示（`billsSessionStyle`）:** `"card"`（会期カード・既定） または `"bar"`（開会・閉会バー）※`homeLayout: "bills"` 時
+- **オンにするパーツ候補（`features`）:** `bills` / `featuredBills` / `showFactionStances` / `generalQuestions` / `committeeMinutes` / `pressConferences` / `search` / `aiChat`（LLM API キー設定時）
 - **自治体語彙の目安:** `executiveTitle`（市長・町長・知事等） / `governmentTerm`（市政・町政・県政等） / `regularSessionMonths`（市区町村 `[3, 6, 9, 12]`・都道府県 `[2, 6, 9, 12]` 等）
+- **プレビュー用シミュレーター URL（プリセット済み）:** `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=...&muni=...&bills=...&featuredBills=...&faction=...&questions=...&committee=...&press=...&search=...&chat=...`（ブラウザで開いて ON/OFF を調整し、画面下の「設定をコピー」の内容をチャットに貼れば `web/src/config/site.config.ts` に反映できる）
 
 ## 入口
 
