@@ -163,10 +163,10 @@ async function seedDatabase() {
       );
     }
 
-    // Link last 5 bills to the previous council session
+    // Link remaining bills to the previous council session
     const previousSessionId = insertedCouncilSessions[1]?.id;
     if (previousSessionId) {
-      const previousBills = insertedBills.slice(-5);
+      const previousBills = insertedBills.slice(3);
       for (const bill of previousBills) {
         await supabase
           .from("bills")

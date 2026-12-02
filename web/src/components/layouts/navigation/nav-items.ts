@@ -43,7 +43,7 @@ export function buildPcNavItems(
   if (features.generalQuestions) {
     items.push({
       href: routes.questions(),
-      label: "質問",
+      label: "一般質問",
       alsoActiveOn: SESSION_QUESTIONS_RE,
     });
   }

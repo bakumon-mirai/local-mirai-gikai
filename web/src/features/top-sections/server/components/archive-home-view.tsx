@@ -1,4 +1,3 @@
-import { Container } from "@/components/layouts/container";
 import { PastSessionsSection } from "@/components/top/past-sessions-section";
 import { siteConfig } from "@/config/site.config";
 import type { BillStatusSummary } from "@/features/bills/shared/utils/summarize-bill-statuses";
@@ -16,12 +15,17 @@ import { TopHero } from "@/features/top-hero/server/components/top-hero";
 import type { InSessionCounts } from "@/features/top-hero/server/loaders/load-top-hero-data";
 import { BillSummaryCard } from "./bill-summary-card";
 import { CommitteeSection } from "./committee-section";
+import {
+  type FeaturedBillHighlightItem,
+  FeaturedBillsHighlightSection,
+} from "./featured-bills-highlight-section";
 import { QuestionsSection } from "./questions-section";
 import { SessionBand } from "./session-band";
 import { ThemeSection } from "./theme-section";
 
 export type ArchiveHomeFeatures = {
   bills: boolean;
+  featuredBills?: boolean;
   generalQuestions: boolean;
   committeeMinutes: boolean;
   pressConferences: boolean;
@@ -42,6 +46,7 @@ export type ArchiveHomeViewProps = {
   billSummary: BillStatusSummary;
   billsSessionSlug: string | null;
   isBillSessionInSession: boolean;
+  featuredBills?: FeaturedBillHighlightItem[];
   pastSessions: CouncilSession[];
   pressConferences: PressConferenceListItem[];
   cityName?: string;
@@ -53,7 +58,6 @@ export type ArchiveHomeViewProps = {
 
 /**
  * 議事録・活動中心トップ（homeLayout: "archive"）の本体ビュー。
- * 本番のトップページと /dev/top-preview の双方から同じコンポーネントを描画する。
  */
 export function ArchiveHomeView({
   currentSession,
@@ -69,6 +73,7 @@ export function ArchiveHomeView({
   billSummary,
   billsSessionSlug,
   isBillSessionInSession,
+  featuredBills = [],
   pastSessions,
   pressConferences,
   cityName = siteConfig.cityName,
@@ -77,6 +82,11 @@ export function ArchiveHomeView({
   governmentTerm = siteConfig.governmentTerm,
   features = siteConfig.features,
 }: ArchiveHomeViewProps) {
+  const showFeaturedBills =
+    features.bills &&
+    (features.featuredBills ?? false) &&
+    featuredBills.length > 0;
+
   return (
     <>
       <TopHero
@@ -117,6 +127,10 @@ export function ArchiveHomeView({
 
       {features.search && <ThemeSection governmentTerm={governmentTerm} />}
 
+      {showFeaturedBills && (
+        <FeaturedBillsHighlightSection bills={featuredBills} />
+      )}
+
       {features.bills && (
         <BillSummaryCard
           billSummary={billSummary}
@@ -127,23 +141,24 @@ export function ArchiveHomeView({
 
       {(features.bills || features.generalQuestions) && (
         <div className="mt-10 bg-mirai-surface-muted py-10">
-          <Container>
+          <div className="mx-4 pc:mx-16">
             <PastSessionsSection
               sessions={pastSessions}
               showBills={features.bills}
               showGeneralQuestions={features.generalQuestions}
             />
-          </Container>
+          </div>
         </div>
       )}
 
       {features.pressConferences && pressConferences.length > 0 && (
         <div className="bg-white py-10">
-          <Container>
+          <div className="mx-4 pc:mx-16">
             <PressConferenceArchiveSection
               pressConferences={pressConferences}
+              executiveTitle={executiveTitle}
             />
-          </Container>
+          </div>
         </div>
       )}
     </>

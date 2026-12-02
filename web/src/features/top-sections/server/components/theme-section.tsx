@@ -27,15 +27,17 @@ const TONE_STYLES: Record<ThemeTone, { tile: string; icon: string }> = {
 
 type Props = {
   governmentTerm?: string;
+  className?: string;
 };
 
 export function ThemeSection({
   governmentTerm = siteConfig.governmentTerm,
+  className = "mx-4 mt-10 rounded-[28px] bg-white p-5 pc:mx-16 pc:mt-12 pc:rounded-[32px] pc:p-9",
 }: Props) {
   const themes = buildTopThemes(governmentTerm);
 
   return (
-    <section className="mx-4 mt-10 rounded-[28px] bg-white p-5 pc:mx-16 pc:mt-12 pc:rounded-[32px] pc:p-9">
+    <section className={className}>
       <div className="flex flex-col gap-1 pc:flex-row pc:items-baseline pc:justify-between">
         <h2 className="font-rounded text-xl font-bold text-mirai-text pc:text-2xl">
           気になるテーマから

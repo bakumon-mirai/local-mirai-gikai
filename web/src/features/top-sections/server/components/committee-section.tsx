@@ -7,6 +7,7 @@ import { routes } from "@/lib/routes";
 type Props = {
   meetings: CommitteeMeetingSummary[];
   isInSession: boolean;
+  className?: string;
 };
 
 const SUMMARY_MAX = 90;
@@ -17,11 +18,15 @@ function truncate(text: string, max: number): string {
     : `${[...text].slice(0, max).join("")}…`;
 }
 
-export function CommitteeSection({ meetings, isInSession }: Props) {
+export function CommitteeSection({
+  meetings,
+  isInSession,
+  className = "mx-4 mt-10 pc:mx-16 pc:mt-12",
+}: Props) {
   if (meetings.length === 0) return null;
 
   return (
-    <section className="mx-4 mt-10 pc:mx-16 pc:mt-12">
+    <section className={className}>
       <div className="flex flex-col gap-1 pc:flex-row pc:items-baseline pc:justify-between">
         <h2 className="font-rounded text-xl font-bold text-mirai-text pc:text-2xl">
           委員会の最新の話し合い
