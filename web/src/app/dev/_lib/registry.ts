@@ -2,6 +2,7 @@ type PreviewItem = {
   path: string;
   label: string;
   description: string;
+  external?: boolean;
 };
 
 type PreviewGroup = {
@@ -9,15 +10,19 @@ type PreviewGroup = {
   items: PreviewItem[];
 };
 
+export const TOP_SIMULATOR_URL =
+  "https://bakumon-mirai.github.io/local-mirai-gikai-sim/";
+
 export const previewRegistry: PreviewGroup[] = [
   {
     name: "Top Layout & Parts",
     items: [
       {
-        path: "/dev/top-preview",
-        label: "トップ構成・パーツ選択シミュレーター",
+        path: TOP_SIMULATOR_URL,
+        label: "トップ構成・パーツ選択シミュレーター（外部サイト）",
         description:
-          "bills / archive 型の切替と各パーツ ON/OFF をブラウザ上で確認し、siteConfig 設定を生成できます",
+          "bills / archive 型の切替と各パーツ ON/OFF をブラウザ上で確認し、siteConfig 設定や共有 URL を生成できます",
+        external: true,
       },
     ],
   },

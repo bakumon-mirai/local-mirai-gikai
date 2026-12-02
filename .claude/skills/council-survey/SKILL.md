@@ -345,7 +345,20 @@ Step 5 のレポートと重複の確認結果を踏まえ、次を提示した�
 | 委員会議事録なし／匿名要約のみ | 上記と同じ | `committeeMinutes: false` |
 | 首長記者会見なし | 上記と同じ | `pressConferences: false` |
 
-ローカル開発環境を用意できる利用者には、起動後に `http://localhost:3002/dev/top-preview` でトップ構成やパーツ ON/OFF の実画面イメージを切り替えながら確認・微調整できることもあわせて案内する。
+#### 外部シミュレーターでの実画面プレビュー（環境構築不要）
+
+調査結果に合わせて、**プリセット済みのシミュレーター URL** を生成して利用者に提示する（Docker やローカル起動なしで、ブラウザですぐ見た目を確認できる）。
+
+- ベース URL: `https://bakumon-mirai.github.io/local-mirai-gikai-sim/`
+- クエリパラメータ:
+  - `layout`: `bills` または `archive`
+  - `sessionStyle`: `card`（会期カード・既定）または `bar`（開会・閉会バー）※`layout=bills` 時
+  - `muni`: `city`（市・区）/ `town`（町村）/ `pref`（都道府県）
+  - `bills` / `featuredBills` / `faction` / `questions` / `committee` / `press` / `search` / `chat`: `1`（ON）または `0`（OFF）
+- 例（Tier 2・市議会・会派賛否あり・一般質問あり・委員会/記者会見なし）:
+  `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=bills&sessionStyle=card&muni=city&bills=1&featuredBills=1&faction=1&questions=1&committee=0&press=0&search=1&chat=0`
+
+利用者には「URL を開いて各パーツの ON/OFF や `bills` / `archive` を自由に調整し、決まったら画面下の **『設定をコピー』** ボタンの内容をそのままチャットに貼ってほしい」と案内する。受け取ったスニペットを `web/src/config/site.config.ts` に反映する。
 
 承認が得られなかった場合は、fork・clone・ブランチ作成のいずれも行わずに終える。
 調査レポートはそのまま利用者の手元に残す。

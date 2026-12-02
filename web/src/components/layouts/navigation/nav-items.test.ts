@@ -19,7 +19,7 @@ describe("buildPcNavItems", () => {
     );
     expect(items.map((i) => i.label)).toEqual([
       "ホーム",
-      "質問",
+      "一般質問",
       "委員会",
       "議案",
       "町長会見",
@@ -37,7 +37,7 @@ describe("buildPcNavItems", () => {
       },
       "町長"
     );
-    expect(items.map((i) => i.label)).toEqual(["ホーム", "質問", "定例会"]);
+    expect(items.map((i) => i.label)).toEqual(["ホーム", "一般質問", "定例会"]);
   });
 });
 
@@ -81,7 +81,7 @@ describe("isNavItemActive", () => {
       },
       "市長"
     );
-    const questions = items.find((i) => i.label === "質問");
+    const questions = items.find((i) => i.label === "一般質問");
     const bills = items.find((i) => i.label === "議案");
     expect(bills?.href).toBe("/bills");
     expect(

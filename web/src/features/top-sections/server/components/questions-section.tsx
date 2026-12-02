@@ -7,13 +7,18 @@ import { routes } from "@/lib/routes";
 type Props = {
   questions: GeneralQuestion[];
   sessionName: string | null;
+  className?: string;
 };
 
-export function QuestionsSection({ questions, sessionName }: Props) {
+export function QuestionsSection({
+  questions,
+  sessionName,
+  className = "mx-4 mt-10 rounded-[28px] bg-white p-5 pc:mx-16 pc:mt-12 pc:rounded-[32px] pc:p-9",
+}: Props) {
   if (questions.length === 0) return null;
 
   return (
-    <section className="mx-4 mt-10 rounded-[28px] bg-white p-5 pc:mx-16 pc:mt-12 pc:rounded-[32px] pc:p-9">
+    <section className={className}>
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="font-rounded text-xl font-bold text-mirai-text pc:text-2xl">
           代表質問・一般質問から

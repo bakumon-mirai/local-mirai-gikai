@@ -35,6 +35,12 @@ export const siteConfig = {
    * - "archive": 議事録・活動中心（Tier 1 や議案本文が薄い自治体向け）
    */
   homeLayout: "bills" as "bills" | "archive",
+  /**
+   * 議案中心レイアウト（homeLayout: "bills"）の会期表示スタイル
+   * - "card": 会期カード（会期中の進捗バー・会期の流れ・件数／閉会中の次回予定を表示）
+   * - "bar": 開会・閉会バー（従来のコンパクトな1行バー）
+   */
+  billsSessionStyle: "card" as "card" | "bar",
   /** 首長の役職名（知事・市長・区長・町長・村長） */
   executiveTitle: "市長",
   /** 首長の氏名（任意。空文字列なら executiveTitle のみを表示） */
@@ -129,6 +135,8 @@ export const siteConfig = {
   features: {
     /** 議案一覧・議案詳細 */
     bills: true as boolean,
+    /** 注目の議案のトップ掲載（bills: true のときにトップへピックアップ表示） */
+    featuredBills: true as boolean,
     /** 会派別賛否の表示（会派が存在しない議会や可否のみ公開の自治体では false） */
     showFactionStances: true as boolean,
     /** 一般質問・代表質問アーカイブ */
