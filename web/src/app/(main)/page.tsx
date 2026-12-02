@@ -14,6 +14,7 @@ import { getCardStatusLabel } from "@/features/bills/shared/utils/bill-status";
 import { HomeChatClient } from "@/features/chat/client/components/home-chat-client";
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
 import { getAllPastSessions } from "@/features/council-sessions/server/loaders/get-all-past-sessions";
+import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { getPressConferences } from "@/features/press-conferences/server/loaders/get-press-conferences";
 import { BillsSessionProgressCard } from "@/features/top-hero/server/components/bills-session-progress-card";
 import { PressConferenceCard } from "@/features/top-hero/server/components/press-conference-card";
@@ -24,6 +25,7 @@ import type { FeaturedBillHighlightItem } from "@/features/top-sections/server/c
 import { QuestionsSection } from "@/features/top-sections/server/components/questions-section";
 import { ThemeSection } from "@/features/top-sections/server/components/theme-section";
 import { loadTopSectionsData } from "@/features/top-sections/server/loaders/load-top-sections-data";
+import { getJapanTime } from "@/lib/utils/date";
 
 export const dynamic = "force-dynamic";
 
@@ -134,27 +136,42 @@ async function BillsHome() {
   const needsSectionsData =
     siteConfig.features.committeeMinutes ||
     siteConfig.features.generalQuestions;
+  const needsHeroData =
+    siteConfig.billsSessionStyle === "card" ||
+    siteConfig.features.pressConferences;
 
-  const [homeData, heroData, sectionsData, currentDifficulty] =
-    await Promise.all([
-      siteConfig.features.bills ? loadHomeData() : Promise.resolve(null),
-      loadTopHeroData(),
-      needsSectionsData ? loadTopSectionsData() : Promise.resolve(null),
-      siteConfig.features.aiChat
-        ? getDifficultyLevel()
-        : Promise.resolve("normal" as const),
-    ]);
+  const [
+    homeData,
+    heroData,
+    fallbackCurrentSession,
+    sectionsData,
+    currentDifficulty,
+  ] = await Promise.all([
+    siteConfig.features.bills ? loadHomeData() : Promise.resolve(null),
+    needsHeroData ? loadTopHeroData() : Promise.resolve(null),
+    needsHeroData
+      ? Promise.resolve(null)
+      : getCurrentCouncilSession(getJapanTime()),
+    needsSectionsData ? loadTopSectionsData() : Promise.resolve(null),
+    siteConfig.features.aiChat
+      ? getDifficultyLevel()
+      : Promise.resolve("normal" as const),
+  ]);
 
+  const currentSession = heroData?.currentSession ?? fallbackCurrentSession;
   const billsByTag = homeData?.billsByTag ?? [];
   const featuredBills = homeData?.featuredBills ?? [];
   const previousSessionData = homeData?.previousSessionData ?? null;
   const activeSessionSlug = homeData?.activeSessionSlug ?? null;
 
-  const featuredBillIds = new Set(featuredBills.map((b) => b.id));
+  const featuredBillIds = siteConfig.features.featuredBills
+    ? new Set(featuredBills.map((b) => b.id))
+    : new Set<string>();
   const chatBills = buildHomeChatBills(billsByTag, featuredBills);
 
   const showPressCard =
-    siteConfig.features.pressConferences && heroData.latestConference !== null;
+    siteConfig.features.pressConferences &&
+    (heroData?.latestConference ?? null) !== null;
   const showCommitteeSection =
     siteConfig.features.committeeMinutes &&
     (sectionsData?.committeeMeetings.length ?? 0) > 0;
@@ -168,7 +185,7 @@ async function BillsHome() {
     <>
       <Hero />
 
-      {siteConfig.billsSessionStyle === "card" ? (
+      {siteConfig.billsSessionStyle === "card" && heroData ? (
         <BillsSessionProgressCard
           currentSession={heroData.currentSession}
           nextSession={heroData.nextSession}
@@ -178,14 +195,14 @@ async function BillsHome() {
           showGeneralQuestions={siteConfig.features.generalQuestions}
         />
       ) : (
-        <CurrentCouncilSession session={heroData.currentSession} />
+        <CurrentCouncilSession session={currentSession} />
       )}
 
       {hasArchiveBand && (
         <div className="bg-mirai-surface-muted py-10">
           <Container>
             <div className="flex flex-col gap-10">
-              {showPressCard && heroData.latestConference && (
+              {showPressCard && heroData?.latestConference && (
                 <PressConferenceCard
                   conference={heroData.latestConference}
                   recent={heroData.recentConferences}
@@ -195,7 +212,7 @@ async function BillsHome() {
               {showCommitteeSection && sectionsData && (
                 <CommitteeSection
                   meetings={sectionsData.committeeMeetings}
-                  isInSession={heroData.currentSession !== null}
+                  isInSession={currentSession !== null}
                   className=""
                 />
               )}
