@@ -60,6 +60,10 @@ export const routes = {
   pressConferenceDetail: (slug: string) =>
     `/press-conferences/${slug}` as const,
 
+  // ── 議員 ────────────────────────────────────────────
+  members: () => "/members" as const,
+  memberDetail: (slug: string) => `/members/${slug}` as const,
+
   // ── 検索 ────────────────────────────────────────────
   search: (query?: string) =>
     query

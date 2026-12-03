@@ -23,6 +23,7 @@ import {
   DEMO_REPORT_ID_CITIZEN,
 } from "./data";
 import { createBillContents } from "./bill-contents-data";
+import { createSampleCouncilMembers } from "./members-data";
 import {
   committeeMeetings,
   createCommitteeMeetingTopics,
@@ -123,6 +124,20 @@ async function seedDatabase() {
     }
 
     console.log(`✅ Inserted ${insertedFactions.length} factions`);
+
+    // Insert council members (議員マスター)
+    console.log("👥 Inserting council members...");
+    const { data: insertedMembers, error: membersError } = await supabase
+      .from("council_members")
+      .insert(createSampleCouncilMembers(insertedFactions))
+      .select("id, name");
+
+    if (membersError) {
+      throw new Error(
+        `Failed to insert council members: ${membersError.message}`
+      );
+    }
+    console.log(`✅ Inserted ${insertedMembers?.length ?? 0} council members`);
 
     // ===== 議事録ベースのアーカイブ（一般質問・委員会議事録・首長の記者会見） =====
     const minutesCounts = await seedMinutesArchive(

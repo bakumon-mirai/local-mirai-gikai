@@ -145,6 +145,8 @@ export const siteConfig = {
     committeeMinutes: true as boolean,
     /** 首長記者会見アーカイブ */
     pressConferences: true as boolean,
+    /** 議員一覧・各議員ページ（議会内活動の集約＋公式リンク集） */
+    members: true as boolean,
     /** 横断検索・テーマから探す */
     search: true as boolean,
     /** AIチャット機能（議案への質問・テキスト選択からの質問）*/
@@ -166,5 +168,16 @@ export const siteConfig = {
      * @see FORK_GUIDELINES.md 5. 免責文言の表示
      */
     showTeamMiraiSection: false as boolean,
+  },
+  /**
+   * 議員一覧・各議員ページ（features.members: true）の補助設定
+   */
+  membersConfig: {
+    /** 選挙区（区・選挙区名）の絞り込みを表示するか（政令市・都道府県等は true、全市一括は false） */
+    hasDistricts: true as boolean,
+    /** 議員をまとめた公開 X リスト URL（任意・無料。空文字列なら非表示） */
+    xListUrl: "" as string,
+    /** 無料 RSS（YouTube / note / 公式ブログ / Bluesky）から取得した議会報告枠を表示するか */
+    enableReportRss: false as boolean,
   },
 } as const;

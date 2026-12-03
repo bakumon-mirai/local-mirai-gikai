@@ -63,9 +63,31 @@ describe("buildMobileNavItems", () => {
       generalQuestions: true,
       committeeMinutes: false,
       pressConferences: false,
+      members: true,
       search: true,
     });
-    expect(minimal.map((i) => i.label)).toEqual(["ホーム", "定例会", "さがす"]);
+    expect(minimal.map((i) => i.label)).toEqual([
+      "ホーム",
+      "定例会",
+      "議員",
+      "さがす",
+    ]);
+
+    const fullWithMembers = buildMobileNavItems({
+      bills: true,
+      generalQuestions: true,
+      committeeMinutes: true,
+      pressConferences: true,
+      members: true,
+      search: true,
+    });
+    expect(fullWithMembers.map((i) => i.label)).toEqual([
+      "ホーム",
+      "会見",
+      "委員会",
+      "定例会",
+      "さがす",
+    ]);
   });
 });
 
