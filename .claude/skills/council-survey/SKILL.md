@@ -323,7 +323,7 @@ Step 5 のレポートと重複の確認結果を踏まえ、次を提示した�
 | 確認すること | 内容 |
 |---|---|
 | 判定結果 | Tier と、作れるもの・作れないもの（Step 5 のレポートの要点） |
-| トップ構成・パーツ案 | 調査結果に基づくおすすめの `homeLayout`（`bills` 議案中心 / `archive` 議事録・活動中心）と、`siteConfig.features` の ON/OFF 候補。初心者が「どのパーツを載せるか」をこの時点で選べるようにする |
+| トップ構成・パーツ案 | 調査結果に基づくおすすめの `homeLayout`（`bills` 議案中心 / `archive` 議事録・活動中心）と、`siteConfig.features` の ON/OFF 候補。`generalQuestions: true` の場合は一般質問一覧の表示形式（テーマ別／議員別の切替あり・テーマ別固定・議員別固定・初期表示）もあわせて確認し、初心者がこの時点で選べるようにする |
 | 運営者 | 誰の名義で運営するか（`siteConfig.operator.name`）。公開時にサイトに表示される |
 | 立場の開示 | 運営者が議員・会派・後援会・政党関係者の場合は、その立場を開示する必要があること（`operator.disclosure`） |
 | FORK_GUIDELINES の義務 | サービス名を「みらい議会＠地域名」形式にする、ロゴ・配色を独自のものにする、免責文言を表示する |
@@ -344,6 +344,7 @@ Step 5 のレポートと重複の確認結果を踏まえ、次を提示した�
 | 会派別賛否なし（可否のみ・票数のみ・会派なし） | 上記と同じ | `billsConfig.stanceGranularity: "none"`（`showFactionStances: false`） |
 | 議案の議論・質疑ログなし | 上記と同じ | `billDiscussions: false` |
 | 本会議会議録なし／要旨のみ | 上記と同じ | `generalQuestions: false` |
+| 一般質問あり（`generalQuestions: true`） | 上記と同じ | 一般質問一覧の表示形式（既定は「テーマ別／議員別の切替あり・初期表示テーマ別」）について、切替ありのままにするか、テーマ別／議員別に固定するか、初期表示を議員別にするかを利用者に確認して記録する |
 | 委員会議事録なし／匿名要約のみ | 上記と同じ | `committeeMinutes: false` |
 | 首長記者会見なし | 上記と同じ | `pressConferences: false` |
 | 議員名簿ページ不要 | 上記と同じ | `members: false`（使う場合は `membersConfig.hasDistricts` を選挙区有無に合わせる） |
@@ -596,6 +597,7 @@ B と C は「どちらも議案本文が取れない」が、**会議録の提�
 - **議案中心時の会期表示（`billsSessionStyle`）:** `"card"`（会期カード・既定） または `"bar"`（開会・閉会バー）※`homeLayout: "bills"` 時
 - **議案の賛否表示粒度（`billsConfig.stanceGranularity`）:** `"faction"`（会派別） / `"member"`（議員個人別・記名採決あり） / `"none"`（可否のみ）
 - **オンにするパーツ候補（`features`）:** `bills` / `featuredBills` / `billDiscussions` / `generalQuestions` / `committeeMinutes` / `pressConferences` / `members` / `search` / `aiChat`（LLM API キー設定時）
+- **一般質問一覧の表示形式（`generalQuestions: true` 時）:** テーマ別／議員別の切替あり（既定：初期表示テーマ別） / テーマ別固定 / 議員別固定 / 切替あり（初期表示議員別）から選択
 - **議員ページ補助設定（`membersConfig`）:** `hasDistricts`（選挙区ありなら `true`、全市一括なら `false`） / `xListUrl`（公開 X リストがあれば設定・任意無料） / `enableReportRss`（無料 RSS/Atom を使う場合のみ `true`）
 - **自治体語彙の目安:** `executiveTitle`（市長・町長・知事等） / `governmentTerm`（市政・町政・県政等） / `regularSessionMonths`（市区町村 `[3, 6, 9, 12]`・都道府県 `[2, 6, 9, 12]` 等）
 - **プレビュー用シミュレーター URL（プリセット済み）:** `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=...&muni=...&bills=...&featuredBills=...&stance=...&discussions=...&questions=...&committee=...&press=...&members=...&search=...&chat=...`（ブラウザで開いて ON/OFF や下層画面を調整し、画面下の「AI指示文をコピー」の内容をチャットに貼れば `web/src/config/site.config.ts` 等へ反映できる）
