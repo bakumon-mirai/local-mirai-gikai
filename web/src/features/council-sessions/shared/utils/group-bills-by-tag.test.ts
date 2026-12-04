@@ -63,4 +63,15 @@ describe("groupBillsByPrimaryTag", () => {
     expect(groups[0]?.bills.map((b) => b.id)).toEqual(["b2", "b4"]);
     expect(groups[2]?.bills.map((b) => b.id)).toEqual(["b1"]);
   });
+
+  it("merges bills tagged その他 with untagged bills into a single trailing その他 group", () => {
+    const bills = [
+      makeBill({ id: "b1", tags: [{ id: "t-other", label: "その他" }] }),
+      makeBill({ id: "b2", tags: [{ id: "t1", label: "子育て・教育" }] }),
+      makeBill({ id: "b3", tags: [] }),
+    ];
+    const groups = groupBillsByPrimaryTag(bills);
+    expect(groups.map((g) => g.label)).toEqual(["子育て・教育", "その他"]);
+    expect(groups[1]?.bills.map((b) => b.id)).toEqual(["b1", "b3"]);
+  });
 });

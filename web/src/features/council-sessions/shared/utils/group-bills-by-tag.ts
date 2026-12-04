@@ -40,7 +40,7 @@ export function groupBillsByPrimaryTag(
 
   for (const bill of bills) {
     const primaryLabel = bill.tags[0]?.label;
-    if (!primaryLabel) {
+    if (!primaryLabel || primaryLabel === OTHER_CATEGORY_LABEL) {
       otherBills.push(bill);
       continue;
     }
