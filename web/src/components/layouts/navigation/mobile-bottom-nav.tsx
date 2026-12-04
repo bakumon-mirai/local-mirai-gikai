@@ -1,6 +1,6 @@
 "use client";
 
-import { Home, Landmark, Megaphone, Search, Users } from "lucide-react";
+import { Home, Landmark, Megaphone, Search, User, Users } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,6 +18,7 @@ const ICONS: Record<MobileNavIcon, typeof Home> = {
   home: Home,
   megaphone: Megaphone,
   users: Users,
+  user: User,
   landmark: Landmark,
   search: Search,
 };

@@ -8,6 +8,7 @@ export const CACHE_TAGS = {
   DIET_SESSIONS: "diet-sessions",
   GENERAL_QUESTIONS: "general-questions",
   INTERVIEW_CONFIGS: "interview-configs",
+  MEMBERS: "members",
   PRESS_CONFERENCES: "press-conferences",
 } as const;
 

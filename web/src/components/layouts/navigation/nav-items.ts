@@ -6,6 +6,7 @@ export type NavFeatures = {
   generalQuestions: boolean;
   committeeMinutes: boolean;
   pressConferences: boolean;
+  members?: boolean;
   search: boolean;
 };
 
@@ -20,6 +21,7 @@ export type MobileNavIcon =
   | "home"
   | "megaphone"
   | "users"
+  | "user"
   | "landmark"
   | "search";
 
@@ -66,6 +68,10 @@ export function buildPcNavItems(
     });
   }
 
+  if (features.members) {
+    items.push({ href: routes.members(), label: "議員" });
+  }
+
   if (features.pressConferences) {
     items.push({
       href: routes.pressConferences(),
@@ -78,6 +84,8 @@ export function buildPcNavItems(
 
 /**
  * スマホのボトムナビの項目を有効パーツから組み立てる（最大5枠）。
+ * 議員（members）は5枠に空きがある場合のみボトムナビへ自動配置し、
+ * 5枠すべて埋まっている場合はヘッダーメニュー等から遷移する。
  */
 export function buildMobileNavItems(
   features: NavFeatures = siteConfig.features
@@ -107,6 +115,15 @@ export function buildMobileNavItems(
       href: routes.sessions(),
       label: "定例会",
       icon: "landmark",
+    });
+  }
+
+  const maxBeforeSearch = features.search ? 4 : 5;
+  if (features.members && items.length < maxBeforeSearch) {
+    items.push({
+      href: routes.members(),
+      label: "議員",
+      icon: "user",
     });
   }
 

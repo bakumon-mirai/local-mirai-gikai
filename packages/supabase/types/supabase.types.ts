@@ -589,12 +589,161 @@ export type Database = {
         }
         Relationships: []
       }
+      bill_member_stances: {
+        Row: {
+          bill_id: string
+          comment: string | null
+          created_at: string
+          id: string
+          member_id: string
+          stance: string
+          updated_at: string
+        }
+        Insert: {
+          bill_id: string
+          comment?: string | null
+          created_at?: string
+          id?: string
+          member_id: string
+          stance: string
+          updated_at?: string
+        }
+        Update: {
+          bill_id?: string
+          comment?: string | null
+          created_at?: string
+          id?: string
+          member_id?: string
+          stance?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bill_member_stances_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: false
+            referencedRelation: "bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bill_member_stances_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "council_members"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      council_members: {
+        Row: {
+          aliases: string[]
+          committees: string[]
+          created_at: string
+          district: string | null
+          external_links: Json
+          faction_id: string | null
+          id: string
+          is_active: boolean
+          name: string
+          name_kana: string | null
+          official_profile_url: string | null
+          slug: string
+          sort_order: number
+          term_count: number | null
+          updated_at: string
+        }
+        Insert: {
+          aliases?: string[]
+          committees?: string[]
+          created_at?: string
+          district?: string | null
+          external_links?: Json
+          faction_id?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          name_kana?: string | null
+          official_profile_url?: string | null
+          slug: string
+          sort_order?: number
+          term_count?: number | null
+          updated_at?: string
+        }
+        Update: {
+          aliases?: string[]
+          committees?: string[]
+          created_at?: string
+          district?: string | null
+          external_links?: Json
+          faction_id?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          name_kana?: string | null
+          official_profile_url?: string | null
+          slug?: string
+          sort_order?: number
+          term_count?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "council_members_faction_id_fkey"
+            columns: ["faction_id"]
+            isOneToOne: false
+            referencedRelation: "factions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      member_report_feeds: {
+        Row: {
+          created_at: string
+          id: string
+          member_id: string
+          published_at: string
+          source_label: string
+          title: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          member_id: string
+          published_at: string
+          source_label: string
+          title: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          member_id?: string
+          published_at?: string
+          source_label?: string
+          title?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "member_report_feeds_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "council_members"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       general_questions: {
         Row: {
           answer_raw_text: string | null
           council_session_id: string
           created_at: string
           id: string
+          member_id: string | null
           publish_status: string
           question_order: number
           question_type: string
@@ -613,6 +762,7 @@ export type Database = {
           council_session_id: string
           created_at?: string
           id?: string
+          member_id?: string | null
           publish_status?: string
           question_order?: number
           question_type?: string
@@ -631,6 +781,7 @@ export type Database = {
           council_session_id?: string
           created_at?: string
           id?: string
+          member_id?: string | null
           publish_status?: string
           question_order?: number
           question_type?: string
