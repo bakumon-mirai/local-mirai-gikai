@@ -23,6 +23,11 @@ import {
   DEMO_REPORT_ID_CITIZEN,
 } from "./data";
 import { createBillContents } from "./bill-contents-data";
+import {
+  createSampleBillDiscussions,
+  createSampleBillMemberStances,
+  SAMPLE_BILL_DISCUSSION_SUMMARY,
+} from "./bill-discussions-data";
 import { createSampleCouncilMembers } from "./members-data";
 import {
   committeeMeetings,
@@ -213,6 +218,52 @@ async function seedDatabase() {
     }
 
     console.log(`✅ Inserted ${insertedContents.length} bill contents`);
+
+    // Insert sample bill discussion summary, discussions, and member stances for the first bill
+    const firstBillId = insertedBills[0]?.id;
+    const memberIds = (insertedMembers ?? []).map((m) => m.id);
+    if (firstBillId) {
+      const { error: summaryError } = await supabase
+        .from("bills")
+        .update({ discussion_summary: SAMPLE_BILL_DISCUSSION_SUMMARY })
+        .eq("id", firstBillId);
+      if (summaryError) {
+        throw new Error(
+          `Failed to update bill discussion_summary: ${summaryError.message}`
+        );
+      }
+
+      const sampleDiscussions = createSampleBillDiscussions(
+        firstBillId,
+        memberIds
+      );
+      const { error: discussionsError } = await supabase
+        .from("bill_discussions")
+        .insert(sampleDiscussions);
+      if (discussionsError) {
+        throw new Error(
+          `Failed to insert bill discussions: ${discussionsError.message}`
+        );
+      }
+
+      const sampleMemberStances = createSampleBillMemberStances(
+        firstBillId,
+        memberIds
+      );
+      if (sampleMemberStances.length > 0) {
+        const { error: memberStancesError } = await supabase
+          .from("bill_member_stances")
+          .insert(sampleMemberStances);
+        if (memberStancesError) {
+          throw new Error(
+            `Failed to insert bill member stances: ${memberStancesError.message}`
+          );
+        }
+      }
+      console.log(
+        `✅ Inserted ${sampleDiscussions.length} bill discussions & ${sampleMemberStances.length} member stances`
+      );
+    }
 
     // Insert faction_stances (みらい会派の見解)
     console.log("🎯 Inserting faction stances...");

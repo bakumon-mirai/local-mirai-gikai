@@ -125,6 +125,75 @@ export async function findFactionStancesByBillId(billId: string) {
 }
 
 /**
+ * 議案に紐づく議員個人別賛否を取得
+ */
+export async function findMemberStancesByBillId(billId: string) {
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from("bill_member_stances")
+    .select(
+      `
+      id,
+      stance,
+      comment,
+      council_members (
+        id,
+        slug,
+        name,
+        district,
+        sort_order,
+        factions (
+          display_name
+        )
+      )
+    `
+    )
+    .eq("bill_id", billId)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error(`Failed to fetch member stances: ${error.message}`);
+    throw error;
+  }
+
+  return data ?? [];
+}
+
+/**
+ * 議案に紐づく議論・質疑ログを取得
+ */
+export async function findBillDiscussionsByBillId(billId: string) {
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from("bill_discussions")
+    .select(
+      `
+      id,
+      session_label,
+      meeting_date,
+      speaker_name,
+      speaker_role,
+      faction_name,
+      content,
+      sort_order,
+      council_members (
+        slug
+      )
+    `
+    )
+    .eq("bill_id", billId)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error(`Failed to fetch bill discussions: ${error.message}`);
+    throw error;
+  }
+
+  return data ?? [];
+}
+
+/**
  * 議案のタグを取得
  */
 export async function findTagsByBillId(billId: string) {

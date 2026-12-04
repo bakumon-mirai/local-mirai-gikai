@@ -52,6 +52,39 @@ export type FactionStance = {
   };
 };
 
+export type MemberStance = {
+  id: string;
+  stance: StanceTypeEnum;
+  comment: string | null;
+  member: {
+    id: string;
+    slug: string;
+    name: string;
+    factionName: string | null;
+    district: string | null;
+  };
+};
+
+export type BillDiscussionSpeakerRole =
+  | "member"
+  | "executive"
+  | "chair"
+  | "other";
+
+export type BillDiscussionItem = {
+  id: string;
+  sessionLabel: string;
+  meetingDate: string | null;
+  speakerName: string;
+  speakerRole: BillDiscussionSpeakerRole;
+  factionName: string | null;
+  memberSlug: string | null;
+  content: string;
+  sortOrder: number;
+};
+
+export type BillStanceGranularity = "faction" | "member" | "none";
+
 export type BillWithStance = Bill & {
   faction_stances?: FactionStance[];
 };
@@ -70,6 +103,8 @@ export type FeaturedTag = {
 export type BillWithContent = Bill & {
   bill_content?: BillContent;
   faction_stances?: FactionStance[];
+  member_stances?: MemberStance[];
+  discussions?: BillDiscussionItem[];
   committee_id: string | null;
   tags: BillTag[];
   featured_tag?: FeaturedTag;

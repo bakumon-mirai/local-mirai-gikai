@@ -93,12 +93,73 @@ export type Database = {
           },
         ]
       }
+      bill_discussions: {
+        Row: {
+          bill_id: string
+          content: string
+          created_at: string
+          faction_name: string | null
+          id: string
+          meeting_date: string | null
+          member_id: string | null
+          session_label: string
+          sort_order: number
+          speaker_name: string
+          speaker_role: string
+          updated_at: string
+        }
+        Insert: {
+          bill_id: string
+          content: string
+          created_at?: string
+          faction_name?: string | null
+          id?: string
+          meeting_date?: string | null
+          member_id?: string | null
+          session_label: string
+          sort_order?: number
+          speaker_name: string
+          speaker_role?: string
+          updated_at?: string
+        }
+        Update: {
+          bill_id?: string
+          content?: string
+          created_at?: string
+          faction_name?: string | null
+          id?: string
+          meeting_date?: string | null
+          member_id?: string | null
+          session_label?: string
+          sort_order?: number
+          speaker_name?: string
+          speaker_role?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bill_discussions_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: false
+            referencedRelation: "bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bill_discussions_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: false
+            referencedRelation: "council_members"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bills: {
         Row: {
           bill_number: string
           committee_id: string | null
           council_session_id: string | null
           created_at: string
+          discussion_summary: string | null
           id: string
           is_featured: boolean
           name: string
@@ -118,6 +179,7 @@ export type Database = {
           committee_id?: string | null
           council_session_id?: string | null
           created_at?: string
+          discussion_summary?: string | null
           id?: string
           is_featured?: boolean
           name: string
@@ -137,6 +199,7 @@ export type Database = {
           committee_id?: string | null
           council_session_id?: string | null
           created_at?: string
+          discussion_summary?: string | null
           id?: string
           is_featured?: boolean
           name?: string
