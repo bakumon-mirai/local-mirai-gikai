@@ -348,6 +348,8 @@ Step 5 のレポートと重複の確認結果を踏まえ、次を提示した�
 | 首長記者会見なし | 上記と同じ | `pressConferences: false` |
 | 議員名簿ページ不要 | 上記と同じ | `members: false`（使う場合は `membersConfig.hasDistricts` を選挙区有無に合わせる） |
 
+`generalQuestions: true` にする場合は、一般質問一覧の「**テーマ別／議員別**」表示についても **切り替えできる形（既定）にするか、テーマ別固定／議員別固定にするか** をあわせてヒアリングし、決まった方針を調査レポート末尾に記録する（テンプレート標準は `SessionQuestionsViewSwitcher` による切替表示）。
+
 #### 外部シミュレーターでの実画面プレビュー（環境構築不要）
 
 調査結果に合わせて、**プリセット済みのシミュレーター URL** を生成して利用者に提示する（Docker やローカル起動なしで、ブラウザですぐ見た目を確認できる）。
@@ -603,6 +605,7 @@ B と C は「どちらも議案本文が取れない」が、**会議録の提�
 - **議案中心時の会期表示（`billsSessionStyle`）:** `"card"`（会期カード・既定） または `"bar"`（開会・閉会バー）※`homeLayout: "bills"` 時
 - **議案の賛否表示粒度（`billsConfig.stanceGranularity`）:** `"faction"`（会派別） / `"member"`（議員個人別・記名採決あり） / `"none"`（可否のみ）
 - **オンにするパーツ候補（`features`）:** `bills` / `featuredBills` / `billDiscussions` / `generalQuestions` / `committeeMinutes` / `pressConferences` / `members` / `search` / `aiChat`（LLM API キー設定時）
+- **一般質問の表示形式（`generalQuestions: true` 時）:** テーマ別／議員別の切替（既定） / テーマ別固定 / 議員別固定（ヒアリングして決定）
 - **議員ページ補助設定（`membersConfig`）:** `hasDistricts`（選挙区ありなら `true`、全市一括なら `false`） / `xListUrl`（公開 X リストがあれば設定・任意無料） / `enableReportRss`（無料 RSS/Atom を使う場合のみ `true`）
 - **自治体語彙の目安:** `executiveTitle`（市長・町長・知事等） / `governmentTerm`（市政・町政・県政等） / `regularSessionMonths`（市区町村 `[3, 6, 9, 12]`・都道府県 `[2, 6, 9, 12]` 等）
 - **プレビュー用シミュレーター URL（プリセット済み）:** `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=...&muni=...&bills=...&featuredBills=...&stance=...&discussions=...&questions=...&committee=...&press=...&members=...&search=...&chat=...`（ブラウザで開いて ON/OFF や下層画面を調整し、画面下の「AI指示文をコピー」の内容をチャットに貼れば `web/src/config/site.config.ts` 等へ反映できる）
