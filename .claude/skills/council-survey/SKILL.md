@@ -443,7 +443,14 @@ Step 5.5 で着手の承認が得られたら、アプリの改修より先に
 > `ssp.kaigiroku.net` も `smart.discussvision.net` も、取得できるHTMLは画面の骨組みだけで、
 > 会議種別・遡及年度・発言者はXHRで後から描画される。
 > しかも共通JS（`/tenant/js/` 配下）は `robots.txt` で Disallow されているため静的解析もできない。
-> **この3軸はブラウザ描画が必要**と割り切り、agent-browser スキルの手順に従うこと。
+> **この3軸はブラウザ描画が必要**と割り切り、agent-browser スキルの手順、またはエージェントの組み込みブラウザ連携（通常Chrome接続）で読み取り確認する。
+>
+> **ヘッドレスブラウザ制限と OS ごとのブラウザ連携の注意点:**
+> - `ssp.kaigiroku.net` など一部のASPでは、ヘッドレスの自動ブラウザ（`agent-browser`）からのアクセスがソーリーページ（`discuss-sorry.gsl-service.net` 等）へリダイレクトされて失敗する場合がある。サイト側の制限やボット対策を偽装して回避してはいけない。
+> - ヘッドレスで開けない場合は、**エージェントの組み込みブラウザ連携（通常の Chrome にリモートデバッグ接続）** または **利用者自身のブラウザでの目視確認** に切り替える。
+> - 組み込みブラウザ連携は **エージェントが動いている OS と同じ側にある Chrome** に接続するため、利用者の環境に合わせて案内する：
+>   - **Windows そのまま / Mac / Linux デスクトップ**: その OS 上の Chrome で `chrome://inspect/#remote-debugging` を開き、リモートデバッグを有効にしてもらう。
+>   - **WSL2**: Linux 側からは Windows 側 Chrome の `DevToolsActivePort` が見えない。WSL 側に Linux 版 Chrome を入れて WSLg（`google-chrome --ozone-platform=wayland --disable-gpu "chrome://inspect/#remote-debugging" &`）で起動・有効化するか、Windows 側の通常ブラウザで利用者に目視確認してもらう（確認項目は「本会議の収録範囲・速報版有無」「委員会の収録有無」「委員会1件の全文/要約・記名/匿名」の3点）。
 >
 > **ブラウザが使えない場合の扱いは、議案本文（軸2）が取れているかで変わる。混同しないこと。**
 >
@@ -656,7 +663,8 @@ B と C は「どちらも議案本文が取れない」が、**会議録の提�
 
 | ベンダー / システム名 | 判別方法 | URL構造のメモ |
 |---|---|---|
-| `ssp.kaigiroku.net`（テナント型。フッターに `© DNP`） | 議会サイトの「会議録検索」が `ssp.kaigiroku.net` に飛ぶ | `http://ssp.kaigiroku.net/tenant/<テナント名>/pg/index.html`。配下に `MinuteSearch.html` / `SpTop.html` / `MinuteView.html` |
+| `ssp.kaigiroku.net`（テナント型。フッターに `© DNP` / 会議録研究所） | 議会サイトの「会議録検索」が `ssp.kaigiroku.net` に飛ぶ | `http://ssp.kaigiroku.net/tenant/<テナント名>/pg/index.html`。配下に `MinuteSearch.html` / `SpTop.html` / `SpMinuteView.html`。**SPA かつヘッドレスブラウザ制限あり** |
+| `dbsr.jp`（東京インタープレイ社） | 議会サイトの「会議録検索」が `*.dbsr.jp` に飛ぶ | サーバー側で HTML を生成して返す方式。福岡市・福岡県などで採用 |
 | `smart.discussvision.net`（議会中継。テナント型） | 議会サイトの「議会中継」が飛ぶ | `https://smart.discussvision.net/smart/tenant/<テナント名>/WebView/rd/council_1.html`。**実体はSPAで、静的取得では中身が取れない** |
 | （なし。自治体サイトに直接PDFを置く方式） | 外部ASPへのリンクが存在しない | 年別ページ → 定例会別ページ → PDF |
 
@@ -666,6 +674,8 @@ B と C は「どちらも議案本文が取れない」が、**会議録の提�
 |---|---|---|
 | 大阪市（市会） | `cityosaka` | `city-osaka` |
 | 大阪府（府議会） | `prefosaka` | — |
+| 尼崎市（市議会） | `amagasaki` | `amagasaki` |
+| 佐世保市（市議会） | `sasebo` | —（JFIT） |
 
 **調査の最初に `ssp.kaigiroku.net/tenant/<テナント名>/pg/index.html` を試す価値がある。**
 テナント型なのでURL構造が共通で、ヒットすれば一般質問の取り込みコストが大きく下がる。
