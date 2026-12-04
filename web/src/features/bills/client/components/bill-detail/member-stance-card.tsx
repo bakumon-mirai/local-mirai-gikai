@@ -95,8 +95,7 @@ export function MemberStanceCard({
                     <ul className="flex flex-wrap gap-2">
                       {group.items.map((item) => {
                         const labelSuffix =
-                          item.stance === "conditional_for" ||
-                          item.stance === "conditional_against"
+                          item.stance !== "for" && item.stance !== "against"
                             ? `（${STANCE_LABELS[item.stance]}）`
                             : "";
                         const content = (
