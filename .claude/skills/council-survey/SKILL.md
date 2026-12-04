@@ -346,7 +346,7 @@ Step 5 のレポートと重複の確認結果を踏まえ、次を提示した�
 | 本会議会議録なし／要旨のみ | 上記と同じ | `generalQuestions: false` |
 | 委員会議事録なし／匿名要約のみ | 上記と同じ | `committeeMinutes: false` |
 | 首長記者会見なし | 上記と同じ | `pressConferences: false` |
-| 議員名簿ページ不要 | 上記と同じ | `members: false`（使う場合は `membersConfig.hasDistricts` を選挙区有無に合わせる） |
+| 議員名簿ページ不要 | 上記と同じ | `members: false`（使う場合は `membersConfig.hasDistricts` を選挙区有無に合わせ、`enableReportRss` の ON/OFF も確認する） |
 
 `generalQuestions: true` にする場合は、一般質問一覧の「**テーマ別／議員別**」表示についても **切り替えできる形（既定）にするか、テーマ別固定／議員別固定にするか** をあわせてヒアリングし、決まった方針を調査レポート末尾に記録する（テンプレート標準は `SessionQuestionsViewSwitcher` による切替表示）。
 
@@ -413,7 +413,7 @@ Step 5.5 で着手の承認が得られたら、アプリの改修より先に
 2. **4-2 `.github/CODEOWNERS`・`supabase/config.toml`・`web/src/config/site.config.ts` の初期更新。** 次の3点を自地域向けに書き換え、PR でベースブランチ（通常 `main`）に入れる。
    - `.github/CODEOWNERS` のコードオーナーを自分（または運営チーム）の GitHub アカウントに変更する
    - `supabase/config.toml` の `project_id` を `"mirai-gikai-<地域>"` に変更する（同じ PC で他の地域版や本家とローカル Supabase の Docker コンテナ・DB ボリューム名が重複するのを防ぐため。**`npx supabase start` を実行する前に必ず変える**）
-   - `web/src/config/site.config.ts` に、**Step 5.5 で合意したプリセット（`homeLayout`・`billsSessionStyle`・`features`［例: `aiChat: false`］・`billsConfig.stanceGranularity`・`membersConfig`・自治体名・議会サイトURL・`sourceCodeUrl`）**を先に反映する（これを飛ばすとローカル起動時に「サンプル市」やオフにしたはずのパーツが表示されてしまうため）
+   - `web/src/config/site.config.ts` に、**Step 5.5 で合意したプリセット（`homeLayout`・`billsSessionStyle`・`features`［例: `aiChat: false`］・`billsConfig.stanceGranularity`・`membersConfig`・自治体名・議会サイトURL・`sourceCodeUrl`）**を先に反映する（これを飛ばすとローカル起動時に「サンプル市」やオフにしたはずのパーツが表示されてしまうため）。反映後、調査レポート末尾の合意済みプリセットと `features.*`・`billsConfig.*`・`membersConfig.*`（特に `enableReportRss` 等）が完全一致していることを確認し、合意していない項目を勝手に切り替えないこと
    複数地域版を同じマシンで扱う場合は、あわせて worktree パス（`../mirai-gikai-local-worktree/`）も自地域向けに変えてよい。
 3. **Actions の有効化案内。** Actions が fork で無効のままの場合は API では確実に有効化できないため、
    ユーザーに **Actions タブで有効化する**よう伝える。
