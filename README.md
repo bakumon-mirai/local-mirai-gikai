@@ -9,7 +9,7 @@ fork できるよう、地域固有の情報を設定ファイルに集約して
 
 > [!TIP]
 > **環境構築なしでトップ画面の構成を試せます**
-> [トップ構成・パーツ選択シミュレーター](https://bakumon-mirai.github.io/local-mirai-gikai-sim/) で、`bills`（議案中心）/ `archive`（議事録中心）や各パーツの ON/OFF をブラウザ上で確認し、`site.config.ts` 用の設定スニペットをコピーできます。
+> [トップ構成・パーツ選択シミュレーター](https://bakumon-mirai.github.io/local-mirai-gikai-sim/) で、`bills`（議案中心）/ `archive`（議事録中心）や各パーツの ON/OFF・下層ページをブラウザ上で確認し、AI への指示文や `site.config.ts` 用の設定スニペットをコピーできます。
 
 ## はじめての方へ
 
