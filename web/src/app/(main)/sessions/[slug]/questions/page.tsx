@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { getCouncilSessionBySlug } from "@/features/council-sessions/server/loaders/get-council-session-by-slug";
+import { SessionQuestionsViewSwitcher } from "@/features/general-questions/client/components/session-questions-view-switcher";
+import { GeneralQuestionList } from "@/features/general-questions/server/components/general-question-list";
 import { SessionTopicsView } from "@/features/general-questions/server/components/session-topics-view";
 import { getGeneralQuestionsBySession } from "@/features/general-questions/server/loaders/get-general-questions-by-session";
 import { routes } from "@/lib/routes";
@@ -72,7 +74,14 @@ export default async function SessionQuestionsPage({ params }: Props) {
           が答えた。暮らしに関わる取り組みをテーマ別にまとめました。
         </p>
       </div>
-      <SessionTopicsView questions={questions} />
+      {questions.length > 0 ? (
+        <SessionQuestionsViewSwitcher
+          topicsView={<SessionTopicsView questions={questions} />}
+          speakersView={<GeneralQuestionList questions={questions} />}
+        />
+      ) : (
+        <SessionTopicsView questions={questions} />
+      )}
     </Container>
   );
 }
