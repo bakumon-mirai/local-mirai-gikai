@@ -69,7 +69,7 @@ export function createSampleBillMemberStances(
     stances.push({
       bill_id: billId,
       member_id: memberIds[1],
-      stance: "conditional_for",
+      stance: "for",
       comment: "次年度以降の効果検証と財政見通しの公開を前提に賛成しました。",
     });
   }
