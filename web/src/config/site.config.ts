@@ -137,8 +137,10 @@ export const siteConfig = {
     bills: true as boolean,
     /** 注目の議案のトップ掲載（bills: true のときにトップへピックアップ表示） */
     featuredBills: true as boolean,
-    /** 会派別賛否の表示（会派が存在しない議会や可否のみ公開の自治体では false） */
+    /** 会派別賛否の表示（後方互換フラグ。新規設定は billsConfig.stanceGranularity を推奨） */
     showFactionStances: true as boolean,
+    /** 議案詳細の議論・質疑セクション（要約＋折りたたみ質疑ログ） */
+    billDiscussions: true as boolean,
     /** 一般質問・代表質問アーカイブ */
     generalQuestions: true as boolean,
     /** 委員会議事録アーカイブ */
@@ -168,6 +170,18 @@ export const siteConfig = {
      * @see FORK_GUIDELINES.md 5. 免責文言の表示
      */
     showTeamMiraiSection: false as boolean,
+  },
+  /**
+   * 議案詳細（features.bills: true）の補助設定
+   */
+  billsConfig: {
+    /**
+     * 議案詳細の賛否表示の粒度
+     * - "faction": 会派別賛否を表示（既定）
+     * - "member": 議員個人別賛否を表示（記名採決を公開している自治体向け）
+     * - "none": 賛否セクションを表示しない（可決/否決のみ公開の自治体向け）
+     */
+    stanceGranularity: "faction" as "faction" | "member" | "none",
   },
   /**
    * 議員一覧・各議員ページ（features.members: true）の補助設定
