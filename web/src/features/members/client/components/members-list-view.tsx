@@ -141,6 +141,7 @@ export function MembersListView({
                     type="button"
                     size="sm"
                     variant={selectedDistrict === d ? "default" : "outline"}
+                    aria-pressed={selectedDistrict === d}
                     onClick={() => setSelectedDistrict(d)}
                   >
                     {d}
@@ -161,6 +162,7 @@ export function MembersListView({
                     type="button"
                     size="sm"
                     variant={selectedFaction === f ? "default" : "outline"}
+                    aria-pressed={selectedFaction === f}
                     onClick={() => setSelectedFaction(f)}
                   >
                     {f}

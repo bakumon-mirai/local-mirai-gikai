@@ -76,7 +76,7 @@ export async function findActiveMembers(): Promise<CouncilMemberSummary[]> {
 
   if (error) {
     console.error("Failed to fetch council members:", error);
-    return [];
+    throw error;
   }
 
   return ((data ?? []) as unknown as MemberRow[]).map(mapMemberRow);
@@ -111,21 +111,33 @@ export async function findMemberBySlug(
     .eq("slug", slug)
     .maybeSingle();
 
-  if (error || !data) {
+  if (error) {
+    console.error("Failed to fetch council member by slug:", error);
+    throw error;
+  }
+
+  if (!data) {
     return null;
   }
 
   return mapMemberRow(data as unknown as MemberRow);
 }
 
+const QUESTIONS_PAGE_SIZE = 200;
+const MAX_MEMBER_QUESTIONS = 20;
+
 export async function findQuestionsForMember(
   member: Pick<CouncilMemberSummary, "id" | "name" | "aliases">
 ): Promise<MemberQuestionItem[]> {
   const supabase = createAdminClient();
-  const { data, error } = await supabase
-    .from("general_questions")
-    .select(
-      `
+  const items: MemberQuestionItem[] = [];
+  let offset = 0;
+
+  while (items.length < MAX_MEMBER_QUESTIONS) {
+    const { data, error } = await supabase
+      .from("general_questions")
+      .select(
+        `
       id,
       member_id,
       question_type,
@@ -137,46 +149,71 @@ export async function findQuestionsForMember(
         start_date
       )
     `
-    )
-    .eq("publish_status", "published")
-    .order("created_at", { ascending: false })
-    .limit(200);
+      )
+      .eq("publish_status", "published")
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(offset, offset + QUESTIONS_PAGE_SIZE - 1);
 
-  if (error || !data) {
-    if (error) console.error("Failed to fetch member questions:", error);
-    return [];
+    if (error) {
+      console.error("Failed to fetch member questions:", error);
+      throw error;
+    }
+
+    if (!data || data.length === 0) {
+      break;
+    }
+
+    for (const q of data) {
+      const isMatch =
+        q.member_id !== null
+          ? q.member_id === member.id
+          : matchesMemberByName(member, q.questioner_name);
+
+      if (!isMatch) continue;
+
+      const topics = Array.isArray(q.topics)
+        ? (q.topics as Array<{ title?: string }>)
+        : [];
+      const session = q.council_sessions as { name?: string } | null;
+      items.push({
+        id: q.id,
+        questionType:
+          q.question_type === "representative" ? "representative" : "general",
+        sessionName: session?.name ?? null,
+        summary: q.summary,
+        firstTopicTitle: topics[0]?.title ?? null,
+      });
+
+      if (items.length >= MAX_MEMBER_QUESTIONS) {
+        break;
+      }
+    }
+
+    if (data.length < QUESTIONS_PAGE_SIZE) {
+      break;
+    }
+    offset += QUESTIONS_PAGE_SIZE;
   }
 
-  const matched = data.filter(
-    (q) =>
-      q.member_id === member.id ||
-      matchesMemberByName(member, q.questioner_name)
-  );
-
-  return matched.slice(0, 20).map((q) => {
-    const topics = Array.isArray(q.topics)
-      ? (q.topics as Array<{ title?: string }>)
-      : [];
-    const session = q.council_sessions as { name?: string } | null;
-    return {
-      id: q.id,
-      questionType:
-        q.question_type === "representative" ? "representative" : "general",
-      sessionName: session?.name ?? null,
-      summary: q.summary,
-      firstTopicTitle: topics[0]?.title ?? null,
-    };
-  });
+  return items;
 }
+
+const COMMITTEES_PAGE_SIZE = 100;
+const MAX_MEMBER_COMMITTEES = 12;
 
 export async function findCommitteesForMember(
   member: Pick<CouncilMemberSummary, "name" | "aliases">
 ): Promise<MemberCommitteeItem[]> {
   const supabase = createAdminClient();
-  const { data, error } = await supabase
-    .from("committee_meetings")
-    .select(
-      `
+  const items: MemberCommitteeItem[] = [];
+  let offset = 0;
+
+  while (items.length < MAX_MEMBER_COMMITTEES) {
+    const { data, error } = await supabase
+      .from("committee_meetings")
+      .select(
+        `
       id,
       committee_slug,
       committee_name,
@@ -187,46 +224,56 @@ export async function findCommitteesForMember(
         speakers
       )
     `
-    )
-    .eq("publish_status", "published")
-    .order("meeting_date", { ascending: false })
-    .limit(100);
+      )
+      .eq("publish_status", "published")
+      .order("meeting_date", { ascending: false })
+      .order("id", { ascending: false })
+      .range(offset, offset + COMMITTEES_PAGE_SIZE - 1);
 
-  if (error || !data) {
-    if (error) console.error("Failed to fetch member committees:", error);
-    return [];
-  }
-
-  const items: MemberCommitteeItem[] = [];
-  for (const m of data) {
-    const topics = Array.isArray(m.committee_meeting_topics)
-      ? (m.committee_meeting_topics as Array<{
-          title?: string;
-          speakers?: Array<{ label?: string }>;
-        }>)
-      : [];
-
-    const matchedTopic = topics.find((t) =>
-      Array.isArray(t.speakers)
-        ? t.speakers.some(
-            (s) =>
-              typeof s.label === "string" &&
-              matchesMemberByName(member, s.label)
-          )
-        : false
-    );
-
-    if (matchedTopic) {
-      items.push({
-        id: m.id,
-        committeeSlug: m.committee_slug,
-        committeeName: m.committee_name,
-        meetingDate: m.meeting_date,
-        title: m.title,
-        matchedTopicTitle: matchedTopic.title ?? null,
-      });
+    if (error) {
+      console.error("Failed to fetch member committees:", error);
+      throw error;
     }
-    if (items.length >= 12) break;
+
+    if (!data || data.length === 0) {
+      break;
+    }
+
+    for (const m of data) {
+      const topics = Array.isArray(m.committee_meeting_topics)
+        ? (m.committee_meeting_topics as Array<{
+            title?: string;
+            speakers?: Array<{ label?: string }>;
+          }>)
+        : [];
+
+      const matchedTopic = topics.find((t) =>
+        Array.isArray(t.speakers)
+          ? t.speakers.some(
+              (s) =>
+                typeof s.label === "string" &&
+                matchesMemberByName(member, s.label)
+            )
+          : false
+      );
+
+      if (matchedTopic) {
+        items.push({
+          id: m.id,
+          committeeSlug: m.committee_slug,
+          committeeName: m.committee_name,
+          meetingDate: m.meeting_date,
+          title: m.title,
+          matchedTopicTitle: matchedTopic.title ?? null,
+        });
+      }
+      if (items.length >= MAX_MEMBER_COMMITTEES) break;
+    }
+
+    if (data.length < COMMITTEES_PAGE_SIZE) {
+      break;
+    }
+    offset += COMMITTEES_PAGE_SIZE;
   }
 
   return items;
@@ -243,13 +290,13 @@ export async function findReportFeedsForMember(
     .order("published_at", { ascending: false })
     .limit(10);
 
-  if (error || !data) {
-    if (error) console.error("Failed to fetch member report feeds:", error);
-    return [];
+  if (error) {
+    console.error("Failed to fetch member report feeds:", error);
+    throw error;
   }
 
   const items: MemberReportFeedItem[] = [];
-  for (const row of data) {
+  for (const row of data ?? []) {
     const safeUrl = toSafeExternalUrl(row.url);
     if (!safeUrl) continue;
     items.push({
