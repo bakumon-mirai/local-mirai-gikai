@@ -576,10 +576,12 @@ B と C は「どちらも議案本文が取れない」が、**会議録の提�
 |---|---|---|---|---|
 | 議案一覧 | ◯/△/✗ | `features.bills` | <URL> | |
 | 議案のAI解説 | ◯/△/✗ | `features.bills`（Tier 2） | <URL> | |
-| 会派別賛否 | ◯/△/✗ | `features.showFactionStances` | <URL> | |
+| 議案の議論・質疑 | ◯/△/✗ | `features.billDiscussions` | <URL> | |
+| 議決結果の賛否表示 | 会派/個人/なし | `billsConfig.stanceGranularity`（`"faction"` / `"member"` / `"none"`） | <URL> | |
 | 一般質問 | ◯/△/✗ | `features.generalQuestions` | <URL> | |
 | 委員会議事録 | ◯/△/✗ | `features.committeeMinutes` | <URL> | |
 | 首長記者会見 | ◯/△/✗ | `features.pressConferences` | <URL> | |
+| 議員一覧・各議員ページ | ◯/△/✗ | `features.members` / `membersConfig` | <URL> | |
 | 財政可視化 | ◯ | テンプレート未搭載（要独自実装） | 総務省データ | 小 |
 | 予算概要 | ◯/△/✗ | テンプレート未搭載（要独自実装） | <URL> | |
 | 事務事業評価 | ◯/△/✗ | テンプレート未搭載（要独自実装） | <URL> | |
@@ -588,9 +590,11 @@ B と C は「どちらも議案本文が取れない」が、**会議録の提�
 
 - **トップページの型（`homeLayout`）:** `"bills"`（議案中心） または `"archive"`（議事録・活動中心）
 - **議案中心時の会期表示（`billsSessionStyle`）:** `"card"`（会期カード・既定） または `"bar"`（開会・閉会バー）※`homeLayout: "bills"` 時
-- **オンにするパーツ候補（`features`）:** `bills` / `featuredBills` / `showFactionStances` / `generalQuestions` / `committeeMinutes` / `pressConferences` / `search` / `aiChat`（LLM API キー設定時）
+- **議案の賛否表示粒度（`billsConfig.stanceGranularity`）:** `"faction"`（会派別） / `"member"`（議員個人別・記名採決あり） / `"none"`（可否のみ）
+- **オンにするパーツ候補（`features`）:** `bills` / `featuredBills` / `billDiscussions` / `generalQuestions` / `committeeMinutes` / `pressConferences` / `members` / `search` / `aiChat`（LLM API キー設定時）
+- **議員ページ補助設定（`membersConfig`）:** `hasDistricts`（選挙区ありなら `true`、全市一括なら `false`） / `xListUrl`（公開 X リストがあれば設定・任意無料） / `enableReportRss`（無料 RSS/Atom を使う場合のみ `true`）
 - **自治体語彙の目安:** `executiveTitle`（市長・町長・知事等） / `governmentTerm`（市政・町政・県政等） / `regularSessionMonths`（市区町村 `[3, 6, 9, 12]`・都道府県 `[2, 6, 9, 12]` 等）
-- **プレビュー用シミュレーター URL（プリセット済み）:** `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=...&muni=...&bills=...&featuredBills=...&faction=...&questions=...&committee=...&press=...&search=...&chat=...`（ブラウザで開いて ON/OFF を調整し、画面下の「設定をコピー」の内容をチャットに貼れば `web/src/config/site.config.ts` に反映できる）
+- **プレビュー用シミュレーター URL（プリセット済み）:** `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=...&muni=...&bills=...&featuredBills=...&stance=...&discussions=...&questions=...&committee=...&press=...&members=...&search=...&chat=...`（ブラウザで開いて ON/OFF を調整し、画面下の「設定をコピー」の内容をチャットに貼れば `web/src/config/site.config.ts` に反映できる）
 
 ## 入口
 
