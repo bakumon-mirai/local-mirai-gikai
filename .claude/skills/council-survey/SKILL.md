@@ -340,10 +340,13 @@ Step 5 のレポートと重複の確認結果を踏まえ、次を提示した�
 | Tier 1（議案一覧のみ）＋アーカイブ強/中 | `"archive"`（議事録・活動中心） | `bills: true` ＋ `generalQuestions` / `committeeMinutes` / `pressConferences` のうち取れるものを `true`（記者会見や委員会が `false` でもトップのヒーローは自動フォールバックされる） |
 | Tier 1（議案一覧のみ）＋アーカイブ弱/なし | `"archive"` または `"bills"` | `bills: true`、取れないアーカイブパーツは `false` |
 | Tier 0（議案一覧なし） | `"archive"` | `bills: false` ＋ 取れるアーカイブパーツのみ `true` |
-| 会派別賛否なし（可否のみ・票数のみ・会派なし） | 上記と同じ | `showFactionStances: false` |
+| 議決結果が個人記名採決あり | 上記と同じ | `billsConfig.stanceGranularity: "member"` |
+| 会派別賛否なし（可否のみ・票数のみ・会派なし） | 上記と同じ | `billsConfig.stanceGranularity: "none"`（`showFactionStances: false`） |
+| 議案の議論・質疑ログなし | 上記と同じ | `billDiscussions: false` |
 | 本会議会議録なし／要旨のみ | 上記と同じ | `generalQuestions: false` |
 | 委員会議事録なし／匿名要約のみ | 上記と同じ | `committeeMinutes: false` |
 | 首長記者会見なし | 上記と同じ | `pressConferences: false` |
+| 議員名簿ページ不要 | 上記と同じ | `members: false`（使う場合は `membersConfig.hasDistricts` を選挙区有無に合わせる） |
 
 #### 外部シミュレーターでの実画面プレビュー（環境構築不要）
 
@@ -354,11 +357,12 @@ Step 5 のレポートと重複の確認結果を踏まえ、次を提示した�
   - `layout`: `bills` または `archive`
   - `sessionStyle`: `card`（会期カード・既定）または `bar`（開会・閉会バー）※`layout=bills` 時
   - `muni`: `city`（市・区）/ `town`（町村）/ `pref`（都道府県）
-  - `bills` / `featuredBills` / `faction` / `questions` / `committee` / `press` / `search` / `chat`: `1`（ON）または `0`（OFF）
-- 例（Tier 2・市議会・会派賛否あり・一般質問あり・委員会/記者会見なし）:
-  `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=bills&sessionStyle=card&muni=city&bills=1&featuredBills=1&faction=1&questions=1&committee=0&press=0&search=1&chat=0`
+  - `stance`: `faction`（会派別）/ `member`（議員個人別）/ `none`（表示なし）
+  - `bills` / `featuredBills` / `discussions` / `questions` / `committee` / `press` / `members` / `search` / `chat`: `1`（ON）または `0`（OFF）
+- 例（Tier 2・市議会・会派賛否あり・一般質問あり・議員一覧あり・委員会/記者会見なし）:
+  `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=bills&sessionStyle=card&muni=city&bills=1&featuredBills=1&stance=faction&discussions=1&questions=1&committee=0&press=0&members=1&search=1&chat=0`
 
-利用者には「URL を開いて各パーツの ON/OFF や `bills` / `archive` を自由に調整し、決まったら画面下の **『設定をコピー』** ボタンの内容をそのままチャットに貼ってほしい」と案内する。受け取ったスニペットを `web/src/config/site.config.ts` に反映する。
+利用者には「URL を開いて各パーツの ON/OFF や下層ページの見た目を確認・調整し、決まったら画面下の **『AI指示文をコピー』**（または『設定をコピー』）ボタンの内容をそのままチャットに貼ってほしい」と案内する。受け取った内容から `web/src/config/site.config.ts` へ反映し、画面デザインの補足があればあわせて対応する。
 
 承認が得られなかった場合は、fork・clone・ブランチ作成のいずれも行わずに終える。
 調査レポートはそのまま利用者の手元に残す。
@@ -594,7 +598,7 @@ B と C は「どちらも議案本文が取れない」が、**会議録の提�
 - **オンにするパーツ候補（`features`）:** `bills` / `featuredBills` / `billDiscussions` / `generalQuestions` / `committeeMinutes` / `pressConferences` / `members` / `search` / `aiChat`（LLM API キー設定時）
 - **議員ページ補助設定（`membersConfig`）:** `hasDistricts`（選挙区ありなら `true`、全市一括なら `false`） / `xListUrl`（公開 X リストがあれば設定・任意無料） / `enableReportRss`（無料 RSS/Atom を使う場合のみ `true`）
 - **自治体語彙の目安:** `executiveTitle`（市長・町長・知事等） / `governmentTerm`（市政・町政・県政等） / `regularSessionMonths`（市区町村 `[3, 6, 9, 12]`・都道府県 `[2, 6, 9, 12]` 等）
-- **プレビュー用シミュレーター URL（プリセット済み）:** `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=...&muni=...&bills=...&featuredBills=...&stance=...&discussions=...&questions=...&committee=...&press=...&members=...&search=...&chat=...`（ブラウザで開いて ON/OFF を調整し、画面下の「設定をコピー」の内容をチャットに貼れば `web/src/config/site.config.ts` に反映できる）
+- **プレビュー用シミュレーター URL（プリセット済み）:** `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=...&muni=...&bills=...&featuredBills=...&stance=...&discussions=...&questions=...&committee=...&press=...&members=...&search=...&chat=...`（ブラウザで開いて ON/OFF や下層画面を調整し、画面下の「AI指示文をコピー」の内容をチャットに貼れば `web/src/config/site.config.ts` 等へ反映できる）
 
 ## 入口
 
