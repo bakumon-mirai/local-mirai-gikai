@@ -364,7 +364,7 @@ Step 5 のレポートと重複の確認結果を踏まえ、次を提示した�
 | やり取りの見せ方（下層ページ） | 一般質問・委員会・記者会見・議案議論の画面コンポーネント | 「一般質問・委員会・記者会見・議案の議論などのやり取りは、**吹き出し（チャット）形式**で見せますか？ それとも**要点まとめ（折りたたみ・カード）形式**にしますか？（既定は一般質問・委員会のやり取り・記者会見がチャット形式ベース、議案の議論は要約＋折りたたみです）」 |
 | 運営者情報・配色 | `operator` / `externalLinks.report` / テーマカラー | 「運営者名・問い合わせ先・立場の開示・誤り報告フォーム・配色は公開前に必要ですが、まずは仮のまま進めてあとで整えますか？ 今決めますか？」 |
 
-※ やり取りの見せ方（チャット形式／要点まとめ形式）や配色など、シミュレーターの URL パラメータで表現できない希望が出た場合も、調査レポート末尾に記録しておき、Step 6 以降の初期設定・カスタマイズで反映する。
+※ 首長氏名の表示有無や運営者情報・配色など、シミュレーターの URL パラメータで表現できない希望が出た場合も、調査レポート末尾に記録しておき、Step 6 以降の初期設定・カスタマイズで反映する。
 
 #### 外部シミュレーターでの実画面プレビュー（環境構築不要）
 
@@ -377,8 +377,16 @@ Step 5 のレポートと重複の確認結果を踏まえ、次を提示した�
   - `muni`: `city`（市・区）/ `town`（町村）/ `pref`（都道府県）
   - `stance`: `faction`（会派別）/ `member`（議員個人別）/ `none`（表示なし）
   - `bills` / `featuredBills` / `discussions` / `questions` / `committee` / `press` / `members` / `search` / `chat`: `1`（ON）または `0`（OFF）
-- 例（Tier 2・市議会・会派賛否あり・一般質問あり・議員一覧あり・委員会/記者会見なし）:
-  `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=bills&sessionStyle=card&muni=city&bills=1&featuredBills=1&stance=faction&discussions=1&questions=1&committee=0&press=0&members=1&search=1&chat=0`
+  - `districts`: `1`（選挙区絞り込みあり）/ `0`（全市一括・絞り込みなし）※未指定時は `muni=town` のみ `0`
+  - `rss`: `1`（議員の発信まとめ RSS 枠 ON）/ `0`（OFF・既定）
+  - 下層画面のデザイン選択（標準と異なる場合のみ指定可）:
+    - `billDetail`: `standard`（標準）/ `compact`（コンパクトカード）
+    - `questionDetail`: `chat`（チャット形式・既定）/ `card`（Q&A カード形式）
+    - `committeesList`: `archive`（アーカイブ型・既定）/ `filter`（フィルター一覧型）
+    - `committeeDetail`: `standard`（標準）/ `simple`（シンプル）
+    - `pressDetail`: `standard`（標準）/ `simple`（シンプル一覧）
+- 例（Tier 2・市議会・全市一括選挙区・会派賛否あり・一般質問あり・議員一覧あり・委員会/記者会見なし）:
+  `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=bills&sessionStyle=card&muni=city&bills=1&featuredBills=1&stance=faction&discussions=1&questions=1&committee=0&press=0&members=1&districts=0&search=1&chat=0`
 
 利用者には「URL を開いて各パーツの ON/OFF や下層ページの見た目を確認・調整し、決まったら画面下の **『AI指示文をコピー』**（または『設定をコピー』）ボタンの内容をそのままチャットに貼ってほしい」と案内する。受け取った内容から `web/src/config/site.config.ts` へ反映し、画面デザインの補足があればあわせて対応する。
 
@@ -626,7 +634,7 @@ B と C は「どちらも議案本文が取れない」が、**会議録の提�
 - **やり取りの表示形式（下層ページ）:** テンプレート既定（一般質問・委員会のやり取り・記者会見はチャット［吹き出し］形式ベース、議案の議論は要約＋折りたたみ） / 個別希望があれば記載（ヒアリングして決定）
 - **議員ページ補助設定（`membersConfig`）:** `hasDistricts`（選挙区ありなら `true`、全市一括なら `false`） / `xListUrl`（公開 X リストがあれば設定・任意無料） / `enableReportRss`（無料 RSS/Atom を使う場合のみ `true`）
 - **自治体語彙の目安:** `executiveTitle`（市長・町長・知事等） / `executiveName`（首長氏名の表示有無） / `governmentTerm`（市政・町政・県政等） / `regularSessionMonths`（市区町村 `[3, 6, 9, 12]`・都道府県 `[2, 6, 9, 12]` 等）
-- **プレビュー用シミュレーター URL（プリセット済み）:** `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=...&muni=...&bills=...&featuredBills=...&stance=...&discussions=...&questions=...&committee=...&press=...&members=...&search=...&chat=...`（ブラウザで開いて ON/OFF や下層画面を調整し、画面下の「AI指示文をコピー」の内容をチャットに貼れば `web/src/config/site.config.ts` 等へ反映できる）
+- **プレビュー用シミュレーター URL（プリセット済み）:** `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=...&muni=...&bills=...&featuredBills=...&stance=...&discussions=...&questions=...&committee=...&press=...&members=...&districts=...&search=...&chat=...`（ブラウザで開いて ON/OFF や下層画面を調整し、画面下の「AI指示文をコピー」の内容をチャットに貼れば `web/src/config/site.config.ts` 等へ反映できる）
 
 ## 入口
 
