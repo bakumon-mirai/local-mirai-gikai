@@ -77,6 +77,10 @@ gh pr create --base main ...
 - Dependabot のブランチには push しない（上げ直しは別ブランチで行う）。
 - 人向けの手順書は [依存関係の脆弱性対応手順](docs/20261122_1000_依存関係の脆弱性対応手順.md)。
 
+### 注目議案の選定
+「注目議案を選んで」「注目議案を自動設定して」「`is_featured` を判定して」等と依頼されたら、`auto-feature-bills` スキル（[.claude/skills/auto-feature-bills/SKILL.md](.claude/skills/auto-feature-bills/SKILL.md)）を Step 1 から順に実行すること。スキル一覧に出ない場合は SKILL.md を読んでそのまま実行する。
+- DB 更新は必ず対象環境（ローカル / 本番）と判定結果の一覧を提示し、ユーザーの承認を得てから行う。
+
 ### Linearタスクのステータス管理
 Linear issue ID（例: `MIR-123`）を含むタスクを依頼された場合、以下のタイミングで `/linear` スキルを実行すること：
 - **作業着手時**: `/linear start <issue-id>` でステータスを `In Progress` に更新
