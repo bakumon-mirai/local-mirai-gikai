@@ -333,66 +333,12 @@ Step 5 のレポートと重複の確認結果を踏まえ、次を提示した�
 | ソースコードの公開 | 稼働中のソースコードを公開リポジトリで誰でも見られる状態にする（AGPL-3.0 第13条） |
 | 中立性 | 特定の政党・会派・候補者を推奨しない、投票を呼びかけない |
 
-#### おすすめトップ構成・パーツの提案目安
+#### おすすめトップ構成・パーツ・細部設定・外部シミュレーター
 
-調査結果から次の目安で `homeLayout` とパーツ候補（仮案）を提示し、利用者の希望に合わせて調整した内容を調査レポート末尾に記録する（議事録の原文は表示せず、要約・わかりやすい表現と公式会議録への出典リンクで対応する方針）。
+トップ構成の提案目安、専門用語を使わない細部ヒアリング項目、外部シミュレーター（`https://bakumon-mirai.github.io/local-mirai-gikai-sim/`）のプリセット URL 仕様は、**Step 5.5 の実行時に次を参照する**：
 
-| 調査結果 | おすすめ `homeLayout` | `features` の目安 |
-|---|---|---|
-| Tier 2（議案のAI解説が成立） | `"bills"`（議案中心） | `bills: true` ＋ 取れるアーカイブパーツを `true`（※`homeLayout: "bills"` は `bills: true` が前提） |
-| Tier 1（議案一覧のみ）＋アーカイブ強/中 | `"archive"`（議事録・活動中心） | `bills: true` ＋ `generalQuestions` / `committeeMinutes` / `pressConferences` のうち取れるものを `true`（記者会見や委員会が `false` でもトップのヒーローは自動フォールバックされる） |
-| Tier 1（議案一覧のみ）＋アーカイブ弱/なし | `"archive"` または `"bills"` | `bills: true`、取れないアーカイブパーツは `false` |
-| Tier 0（議案一覧なし） | `"archive"` | `bills: false` ＋ 取れるアーカイブパーツのみ `true` |
-| 議決結果が個人記名採決あり | 上記と同じ | `billsConfig.stanceGranularity: "member"` |
-| 会派別賛否なし（可否のみ・票数のみ・会派なし） | 上記と同じ | `billsConfig.stanceGranularity: "none"`（`showFactionStances: false`） |
-| 議案の議論・質疑ログなし | 上記と同じ | `billDiscussions: false` |
-| 本会議会議録なし／要旨のみ | 上記と同じ | `generalQuestions: false` |
-| 委員会議事録なし／匿名要約のみ | 上記と同じ | `committeeMinutes: false` |
-| 首長記者会見なし | 上記と同じ | `pressConferences: false` |
-| 議員名簿ページ不要 | 上記と同じ | `members: false`（使う場合は `membersConfig.hasDistricts` を選挙区有無に合わせ、`enableReportRss` の ON/OFF も確認する） |
-
-`generalQuestions: true` にする場合は、一般質問一覧の「**テーマ別／議員別**」表示についても **切り替えできる形（既定）にするか、テーマ別固定／議員別固定にするか** をあわせてヒアリングし、決まった方針を調査レポート末尾に記録する（テンプレート標準は `SessionQuestionsViewSwitcher` による切替表示）。
-
-#### 細部設定・下層ページ表示形式のヒアリング（専門用語を使わない）
-
-トップ構成とパーツの ON/OFF に加えて、次の細部項目も利用者に確認し、決まった内容を調査レポート末尾（詳細データ内のメモ）に記録する。
-**質問するときは `membersConfig.hasDistricts` や `enableReportRss`、`executiveName` などのコード上の設定名・専門用語をそのまま出さず、「画面でどう見えるか」の平易な日本語で聞くこと。**
-また、初心者が質問の数に圧倒されないよう、**最初から全項目を1つずつ回答させるのではなく「まずはおすすめ設定（標準のおまかせ）で始めてあとから調整できます。変えたいところがあれば教えてください」という前提で案内する**こと。
-
-| 確認項目 | 内部の対応箇所 | 利用者への聞き方の例（専門用語なし） |
-|---|---|---|
-| 首長の氏名表示 | `executiveName` | 「記者会見ページなどで『市長』とだけ表示しますか？ それとも『○○市長』のように氏名も表示しますか？」 |
-| 選挙区での絞り込み | `membersConfig.hasDistricts` | 「議員一覧ページに『選挙区で絞り込む』機能を表示しますか？（全市一括選挙区ならオフが自然です）」※シミュレーター出力では市・区で既定 `true` になりやすいため、全市一括の自治体では必ず確認する |
-| 議員の公開 X リスト | `membersConfig.xListUrl` | 「議員をまとめた X（旧Twitter）の公開リストがあれば、議員一覧にリンクを出せます。使いますか？（あとからでも追加できます）」 |
-| 議員の発信まとめ | `membersConfig.enableReportRss` | 「議員のブログ・YouTube・note などの最新投稿を、各議員ページに自動で載せますか？（既定はオフ）」 |
-| やり取りの見せ方（下層ページ） | 一般質問・委員会・記者会見・議案議論の画面コンポーネント | 「一般質問・委員会・記者会見・議案の議論などのやり取りは、**吹き出し（チャット）形式**で見せますか？ それとも**要点まとめ（折りたたみ・カード）形式**にしますか？（既定は一般質問・委員会のやり取り・記者会見がチャット形式ベース、議案の議論は要約＋折りたたみです）」 |
-| 運営者情報・配色 | `operator` / `externalLinks.report` / テーマカラー | 「運営者名・問い合わせ先・立場の開示・誤り報告フォーム・配色は公開前に必要ですが、まずは仮のまま進めてあとで整えますか？ 今決めますか？」 |
-
-※ 首長氏名の表示有無や運営者情報・配色など、シミュレーターの URL パラメータで表現できない希望が出た場合も、調査レポート末尾に記録しておき、Step 6 以降の初期設定・カスタマイズで反映する。
-
-#### 外部シミュレーターでの実画面プレビュー（環境構築不要）
-
-調査結果に合わせて、**プリセット済みのシミュレーター URL** を生成して利用者に提示する（Docker やローカル起動なしで、ブラウザですぐ見た目を確認できる）。
-
-- ベース URL: `https://bakumon-mirai.github.io/local-mirai-gikai-sim/`
-- クエリパラメータ:
-  - `layout`: `bills` または `archive`
-  - `sessionStyle`: `card`（会期カード・既定）または `bar`（開会・閉会バー）※`layout=bills` 時
-  - `muni`: `city`（市・区）/ `town`（町村）/ `pref`（都道府県）
-  - `stance`: `faction`（会派別）/ `member`（議員個人別）/ `none`（表示なし）
-  - `bills` / `featuredBills` / `discussions` / `questions` / `committee` / `press` / `members` / `search` / `chat`: `1`（ON）または `0`（OFF）
-  - `districts`: `1`（選挙区絞り込みあり）/ `0`（全市一括・絞り込みなし）※未指定時は `muni=town` のみ `0`
-  - `rss`: `1`（議員の発信まとめ RSS 枠 ON）/ `0`（OFF・既定）
-  - 下層画面のデザイン選択（標準と異なる場合のみ指定可）:
-    - `billDetail`: `standard`（標準）/ `compact`（コンパクトカード）
-    - `questionDetail`: `chat`（チャット形式・既定）/ `card`（Q&A カード形式）
-    - `committeesList`: `archive`（アーカイブ型・既定）/ `filter`（フィルター一覧型）
-    - `committeeDetail`: `standard`（標準）/ `simple`（シンプル）
-    - `pressDetail`: `standard`（標準）/ `simple`（シンプル一覧）
-- 例（Tier 2・市議会・全市一括選挙区・会派賛否あり・一般質問あり・議員一覧あり・委員会/記者会見なし）:
-  `https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=bills&sessionStyle=card&muni=city&bills=1&featuredBills=1&stance=faction&discussions=1&questions=1&committee=0&press=0&members=1&districts=0&search=1&chat=0`
-
-利用者には「URL を開いて各パーツの ON/OFF や下層ページの見た目を確認・調整し、決まったら画面下の **『AI指示文をコピー』**（または『設定をコピー』）ボタンの内容をそのままチャットに貼ってほしい」と案内する。受け取った内容から `web/src/config/site.config.ts` へ反映し、画面デザインの補足があればあわせて対応する。
+- clone 済み: [references/presets-and-simulator.md](./references/presets-and-simulator.md)
+- clone 前（raw URL）: `https://raw.githubusercontent.com/bakumon-mirai/local-mirai-gikai/main/.claude/skills/council-survey/references/presets-and-simulator.md`
 
 承認が得られなかった場合は、fork・clone・ブランチ作成のいずれも行わずに終える。
 調査レポートはそのまま利用者の手元に残す。
@@ -470,29 +416,9 @@ Step 5.5 で着手の承認が得られたら、アプリの改修より先に
 軸8の「匿名・要約」は実在する。質問者名が出ない要約Q&A形式だと、
 議員別の活動を見せる作りにはできない。
 
-> **会議録ASPはSPAのことが多く、`curl` では軸6〜8が埋まらない。**
-> `ssp.kaigiroku.net` も `smart.discussvision.net` も、取得できるHTMLは画面の骨組みだけで、
-> 会議種別・遡及年度・発言者はXHRで後から描画される。
-> しかも共通JS（`/tenant/js/` 配下）は `robots.txt` で Disallow されているため静的解析もできない。
-> **この3軸はブラウザ描画が必要**と割り切り、agent-browser スキルの手順、またはエージェントの組み込みブラウザ連携（通常Chrome接続）で読み取り確認する。
->
-> **ヘッドレスブラウザ制限と OS ごとのブラウザ連携の注意点:**
-> - `ssp.kaigiroku.net` など一部のASPでは、ヘッドレスの自動ブラウザ（`agent-browser`）からのアクセスがソーリーページ（`discuss-sorry.gsl-service.net` 等）へリダイレクトされて失敗する場合がある。サイト側の制限やボット対策を偽装して回避してはいけない。
-> - ヘッドレスで開けない場合は、**エージェントの組み込みブラウザ連携（通常の Chrome にリモートデバッグ接続）** または **利用者自身のブラウザでの目視確認** に切り替える。
-> - 組み込みブラウザ連携は **エージェントが動いている OS と同じ側にある Chrome** に接続するため、利用者の環境に合わせて案内する：
->   - **Windows そのまま / Mac / Linux デスクトップ**: その OS 上の Chrome で `chrome://inspect/#remote-debugging` を開き、リモートデバッグを有効にしてもらう。
->   - **WSL2**: Linux 側からは Windows 側 Chrome の `DevToolsActivePort` が見えない。WSL 側に Linux 版 Chrome を入れて WSLg（`google-chrome --ozone-platform=wayland --disable-gpu "chrome://inspect/#remote-debugging" &`）で起動・有効化するか、Windows 側の通常ブラウザで利用者に目視確認してもらう（確認項目は「本会議の収録範囲・速報版有無」「委員会の収録有無」「委員会1件の全文/要約・記名/匿名」の3点）。
->
-> **ブラウザが使えない場合の扱いは、議案本文（軸2）が取れているかで変わる。混同しないこと。**
->
-> - **軸2が ◯ または △** → 会議録は Tier 2 の判定に不要。
->   軸6〜8を `未確認` にして調査を続け、Tier はそのまま確定させてよい。
-> - **軸2が ✗（原典が未掲載）** → **会議録の提案理由説明が Tier 2 の唯一のソース**（Step 3.6）。
->   ここを `未確認` にすると Tier 1 と Tier 2 の境目が決まらない。
->   この場合は **`Tier 1〜2（会議録の厚み未確認のため確定できず）` と幅で書き**、
->   確定にはブラウザでの会議録確認が必要であることをレポートに明記する。
->   **Tier 2 を名乗ってはいけないし、Tier 1 と断定してもいけない。**
->   「議案本文がないから Tier 1」と決めつけるのは、このスキルが2回繰り返した誤判定そのもの。
+> **会議録ASP（SPA）の調査・OS別ブラウザ連携（WSL2含む）・ブラウザ不可時の Tier 判定ルール**は、軸6〜8を調べるときに次を参照すること（`robots.txt` で Disallow されている `/dnp/search/` や `/tenant/js/` への直接アクセスは禁止）：
+> - clone 済み: [references/vendors-and-browser.md](./references/vendors-and-browser.md)
+> - clone 前（raw URL）: `https://raw.githubusercontent.com/bakumon-mirai/local-mirai-gikai/main/.claude/skills/council-survey/references/vendors-and-browser.md`
 
 ### C. その他のコンテンツ
 
@@ -603,166 +529,10 @@ B と C は「どちらも議案本文が取れない」が、**会議録の提�
 
 ## レポートテンプレート
 
-非エンジニアの利用者が `.md` ファイルを開いたときに敬遠されないよう、**前半は初心者向けのやさしいまとめ、後半は `<details>` で折りたたんだ AI・開発者向けの詳細データ**にする。
+Step 5 で調査レポートを出力するときは、次のテンプレート（2階建て構成：前半は初心者向け要約、後半は `<details>` 折りたたみの詳細データ）を参照すること：
 
-````markdown
-# <自治体名>で「みらい議会」はどこまで作れる？
-
-**調べた日:** YYYY年M月D日
-**対象:** <都道府県名><自治体名>（[<自治体名>議会 公式サイト](<URL>)）
-
----
-
-## ひとことで言うと
-
-（専門用語を使わず、議案のAI解説まで作れるか／一覧や活動中心になるかを1〜2文で書く）
-
-（同じ自治体の既存版の有無も1文で書く）
-
----
-
-## 作れる機能・あとで確認する機能
-
-| できること | 見込み | ひとことメモ |
-|---|---|---|
-| **議案の一覧** | ✅ 作れる / △ 要工夫 / ✗ 難しい | |
-| **議案のAIわかりやすい解説** | ✅ 作れる / △ 要工夫 / ✗ 難しい | |
-| **会派（または議員）ごとの賛成・反対** | ✅ 作れる / ✗ 公開なし | |
-| **議員の一覧・個別ページ** | ✅ 作れる / ✗ 公開なし | |
-| **首長の定例記者会見** | ✅ 作れる / ✗ 公開なし | |
-| **一般質問・議案の議論** | ✅ 作れる / 🔍 あとで確認 / ✗ 公開なし | |
-| **委員会のやり取り** | ✅ 作れる / 🔍 あとで確認 / ✗ 公開なし | |
-| **財政・予算・事業評価** | ✅ 材料あり / ✗ 公開なし | 必要なら独自にページを追加できます |
-
-（🔍「あとで確認」の項目がある場合のみ、以下のブロックを入れる。利用者自身に手作業で調べさせるのではなく、AIに自動で調べてもらうための案内にする）
-
-### 🔍「あとで確認」になっている項目について
-
-<自治体名>議会の会議録サイト（[会議録検索システム](<URL>)）は、Google Chrome などのブラウザで開かないと中身が表示されない仕組みのため、今回は中身まで確認できていません。
-
-**AIに自動で調べてもらう方法（おすすめ）**
-1. Google Chrome を開き、アドレスバーに `chrome://inspect/#remote-debugging` と入力して開く
-2. リモートデバッグをオンにする
-3. チャットで **「会議録も調べて」** と伝える（AIが代わりに、本会議の収録範囲・速報版の有無・委員会記録の形式を確認します）
-
-※ もし環境によって Chrome と連携できない場合（WSL2 など）は、あとで画面を見ながら一緒に確認することもできます。
-※ 議案の一覧やAI解説に影響しない場合は、確認はあと回しにして先に作り始めても問題ありません。
-
----
-
-## 画面のイメージを見てみる
-
-<自治体名>の調査結果に合わせた「おすすめ構成」を、ブラウザですぐ試せます（準備やインストールは不要です）。
-
-👉 **[<自治体名>のおすすめ画面プレビューを開く（シミュレーター）](https://bakumon-mirai.github.io/local-mirai-gikai-sim/?layout=...&muni=...&bills=...&featuredBills=...&stance=...&discussions=...&questions=...&committee=...&press=...&members=...&districts=...&search=...&chat=...)**
-
-- おすすめのトップページ：（議案が主役の構成 ／ 議事録・活動が主役の構成）
-- おすすめのオン項目：（該当パーツを平易な日本語で列挙）
-- 細かい表示（首長の氏名表示、やり取りを吹き出し形式にするか等）は、**まずは「標準のおまかせ」で始めて、あとから変えられます**
-
----
-
-## 始める前に知っておくこと（運営のルール）
-
-みらい議会の地域版を公開するときは、次のルールを守る決まりになっています。
-
-- **運営者の名義**: 公開サイトに運営者のお名前（個人名・団体名など）を表示します
-- **立場の開示**: 議員・会派・後援会・政党の関係者が運営する場合は、その立場を明記します
-- **中立性**: 特定の政党・会派・候補者を応援したり、投票を呼びかけたりしません
-- **見た目の独自化**: サービス名を「みらい議会＠<自治体名>」のような形にし、ロゴや配色を独自のものに変えます
-- **プログラムの公開**: 動かしているソースコードを誰でも見られる形で公開します
-
----
-
-## 次にやること
-
-このまま<自治体名>版の作成へ進む場合は、AIエージェントのチャットで **「着手する」** と伝えてください。
-（細かい設定をこだわりたい場合は、上のプレビュー画面で調整して「AI指示文をコピー」の内容をそのまま貼ってください）
-
----
-
-<details>
-<summary>AI・開発者向けの詳細調査データ（ふだんは開かなくて大丈夫です）</summary>
-
-### 判定サマリー
-
-**<自治体名>：Tier N ／ 賛否 = <粒度> ／ アーカイブ = <強さ>**（1〜2文で理由）
-
-### 機能と `siteConfig` 対応表
-
-| 機能 | 可否 | 対応パーツ（`siteConfig`） | 根拠 | 工数感 |
-|---|---|---|---|---|
-| 議案一覧 | ◯/△/✗ | `features.bills` | <URL> | |
-| 議案のAI解説 | ◯/△/✗ | `features.bills`（Tier 2） | <URL> | |
-| 議案の議論・質疑 | ◯/△/✗ | `features.billDiscussions` | <URL> | |
-| 議決結果の賛否表示 | 会派/個人/なし | `billsConfig.stanceGranularity`（`"faction"` / `"member"` / `"none"`） | <URL> | |
-| 一般質問 | ◯/△/✗ | `features.generalQuestions` | <URL> | |
-| 委員会議事録 | ◯/△/✗ | `features.committeeMinutes` | <URL> | |
-| 首長記者会見 | ◯/△/✗ | `features.pressConferences` | <URL> | |
-| 議員一覧・各議員ページ | ◯/△/✗ | `features.members` / `membersConfig` | <URL> | |
-| 財政可視化 | ◯ | テンプレート未搭載（要独自実装） | 総務省データ | 小 |
-| 予算概要 | ◯/△/✗ | テンプレート未搭載（要独自実装） | <URL> | |
-| 事務事業評価 | ◯/△/✗ | テンプレート未搭載（要独自実装） | <URL> | |
-
-### おすすめのトップ構成・パーツ候補（仮案）
-
-- **トップページの型（`homeLayout`）:** `"bills"`（議案中心） または `"archive"`（議事録・活動中心）
-- **議案中心時の会期表示（`billsSessionStyle`）:** `"card"`（会期カード・既定） または `"bar"`（開会・閉会バー）※`homeLayout: "bills"` 時
-- **議案の賛否表示粒度（`billsConfig.stanceGranularity`）:** `"faction"`（会派別） / `"member"`（議員個人別・記名採決あり） / `"none"`（可否のみ）
-- **オンにするパーツ候補（`features`）:** `bills` / `featuredBills` / `billDiscussions` / `generalQuestions` / `committeeMinutes` / `pressConferences` / `members` / `search` / `aiChat`（LLM API キー設定時）
-- **一般質問の表示形式（`generalQuestions: true` 時）:** テーマ別／議員別の切替（既定） / テーマ別固定 / 議員別固定（ヒアリングして決定）
-- **やり取りの表示形式（下層ページ）:** テンプレート既定（一般質問・委員会のやり取り・記者会見はチャット［吹き出し］形式ベース、議案の議論は要約＋折りたたみ） / 個別希望があれば記載（ヒアリングして決定）
-- **議員ページ補助設定（`membersConfig`）:** `hasDistricts`（選挙区ありなら `true`、全市一括なら `false`） / `xListUrl`（公開 X リストがあれば設定・任意無料） / `enableReportRss`（無料 RSS/Atom を使う場合のみ `true`）
-- **自治体語彙の目安:** `executiveTitle`（市長・町長・知事等） / `executiveName`（首長氏名の表示有無） / `governmentTerm`（市政・町政・県政等） / `regularSessionMonths`（市区町村 `[3, 6, 9, 12]`・都道府県 `[2, 6, 9, 12]` 等）
-
-### 入口
-
-| 入口 | URL | 備考 |
-|---|---|---|
-| 議会公式 | | |
-| 会議録検索システム | | ベンダー: |
-| 議会だより | | |
-| 公式YouTube | | |
-| オープンデータ | | |
-| robots.txt | | |
-
-### 判定軸（14軸）
-
-| # | 軸 | 判定 | 根拠URL | 備考 |
-|---|---|---|---|---|
-| 1 | 議案一覧 | | | |
-| 2 | 議案本文 | | | |
-| 3 | PDFの体裁 | | | pdfinfo の結果 |
-| 4 | 議決結果の粒度 | | | |
-| 5 | 議決結果の所在 | | | |
-| 6 | 本会議会議録 | | | |
-| 7 | 速報版 | | | ラグ: |
-| 8 | 委員会記録 | | | 記名/匿名: |
-| 9 | 会期日程 | | | |
-| 10 | 首長記者会見 | | | |
-| 11 | 議員・会派名簿 | | | |
-| 12 | 予算・事務事業評価 | | | |
-| 13 | robots.txt | | | |
-| 14 | URL安定性 | | | |
-
-### Tier 2 厚みの実測と網羅性（Step 3.5 / 3.7）
-
-（条例改正3件の実測結果・1件の引用・採決結果と本文の網羅性突き合わせ・取得可能ソース一覧）
-
-### 実装上の注意点
-
-（この自治体特有の罠。PDFの崩れ方、再採番、表記ゆれなど）
-
-### 未確認の項目
-
-（確認できなかった軸と、確認するために必要なこと）
-
-### 重複確認（Step 5.5）
-
-（GitHub 検索・Web 検索の結果）
-
-</details>
-````
+- clone 済み: [references/report-template.md](./references/report-template.md)
+- clone 前（raw URL）: `https://raw.githubusercontent.com/bakumon-mirai/local-mirai-gikai/main/.claude/skills/council-survey/references/report-template.md`
 
 ---
 
@@ -774,74 +544,9 @@ B と C は「どちらも議案本文が取れない」が、**会議録の提�
 
 ---
 
-## 既知の会議録検索システム
+## 既知の会議録検索システム・PDF直掲載パターン
 
-調査で判明したベンダーと対応議会をここに追記していく。
-同じベンダーなら取り込みスクリプトを再利用できる。
+既知の会議録ASP（`ssp.kaigiroku.net` / `dbsr.jp` / `smart.discussvision.net`）・確認済みテナント名一覧・テナント探索コマンド・PDF直掲載方式の階層パターンは次を参照（新しいテナント名が判明したら表に追記する）：
 
-| ベンダー / システム名 | 判別方法 | URL構造のメモ |
-|---|---|---|
-| `ssp.kaigiroku.net`（テナント型。フッターに `© DNP` / 会議録研究所） | 議会サイトの「会議録検索」が `ssp.kaigiroku.net` に飛ぶ | `http://ssp.kaigiroku.net/tenant/<テナント名>/pg/index.html`。配下に `MinuteSearch.html` / `SpTop.html` / `SpMinuteView.html`。**SPA かつヘッドレスブラウザ制限あり** |
-| `dbsr.jp`（東京インタープレイ社） | 議会サイトの「会議録検索」が `*.dbsr.jp` に飛ぶ | サーバー側で HTML を生成して返す方式。福岡市・福岡県などで採用 |
-| `smart.discussvision.net`（議会中継。テナント型） | 議会サイトの「議会中継」が飛ぶ | `https://smart.discussvision.net/smart/tenant/<テナント名>/WebView/rd/council_1.html`。**実体はSPAで、静的取得では中身が取れない** |
-| （なし。自治体サイトに直接PDFを置く方式） | 外部ASPへのリンクが存在しない | 年別ページ → 定例会別ページ → PDF |
-
-### 確認済みのテナント名
-
-| 自治体 | `ssp.kaigiroku.net` | `smart.discussvision.net` |
-|---|---|---|
-| 大阪市（市会） | `cityosaka` | `city-osaka` |
-| 大阪府（府議会） | `prefosaka` | — |
-| 尼崎市（市議会） | `amagasaki` | `amagasaki` |
-| 佐世保市（市議会） | `sasebo` | —（JFIT） |
-
-**調査の最初に `ssp.kaigiroku.net/tenant/<テナント名>/pg/index.html` を試す価値がある。**
-テナント型なのでURL構造が共通で、ヒットすれば一般質問の取り込みコストが大きく下がる。
-
-**テナント名は単純ローマ字だけではない。** 市区町村を調査するときは次の3つを試す。
-
-以下は「大阪市」を調べる場合の実際のコマンド。`osaka` の部分を調査対象のローマ字
-（**市/町/村は付けない**）に置き換えて、3行をそのまま実行する。
-
-```bash
-# ★ 必ずリダイレクトを追う（-L）。追わないと存在の有無にかかわらず 302 が返り判別できない
-# ★ URLは変数展開を使わずリテラルで書く（変数を混ぜると自動許可が効かず確認プロンプトが出る）
-curl -sL -o /dev/null -w "osaka %{http_code}\n"     "http://ssp.kaigiroku.net/tenant/osaka/pg/index.html"
-curl -sL -o /dev/null -w "osakashi %{http_code}\n"  "http://ssp.kaigiroku.net/tenant/osakashi/pg/index.html"
-curl -sL -o /dev/null -w "cityosaka %{http_code}\n" "http://ssp.kaigiroku.net/tenant/cityosaka/pg/index.html"
-# 200 = テナントあり / 全部404 = テナントなし（またはテナント名がこの3パターンではない）
-```
-
-`city` 接頭辞は実在する。**大阪市は `osaka` と `osakashi` が両方404で、正解は `cityosaka` だった**
-（大阪府議会が `prefosaka` を使っているため、市町村側が接頭辞付きに回されたと思われる）。
-**同名の都道府県がある自治体（大阪・京都・広島・福岡・静岡など）では特に `city<ローマ字>` を試すこと。**
-
-> **`pref<ローマ字>` を市区町村の調査で試してはいけない。**
-> これは**都道府県議会**のテナントで、市の調査中にヒットしても**別団体のもの**。
-> 実例: 大阪市を調べると `cityosaka` と `prefosaka` の**両方が 200 を返す**が、
-> 後者は大阪府議会である。これを掴むと会議録・一般質問・議員名簿が丸ごと別議会のものになる。
-> `pref<ローマ字>` を使うのは、**都道府県議会そのものを調査するときだけ。**
-
-規模の異なる26自治体を単純ローマ字で試したところ**13件がヒット**した。
-採用率は決して低くなく、**町・村でもヒットする**（人口数千規模の村でも採用例あり）。
-ただし上記のとおり命名のゆれがあるので、3パターンすべて404でも
-**`なし` と断定せず、議会サイト側の「会議録検索」リンクを開いて裏を取ること。**
-リンク先のURLに含まれるテナント名が正解なので、**推測より議会サイトのリンクを信用する。**
-**テナント名が判明したら、上の「確認済みのテナント名」表に追記する。**
-
-採用していない自治体は、自治体サイトにPDFを直接置いている。
-
-### PDF直掲載方式のよくある階層
-
-PDF直掲載の自治体は、規模が違っても同じ形のことが多い。CMS由来と思われる。
-
-```
-議決結果トップ（HTML）
-  └ 年別ページ（HTML）     ← 年ラベルはここのリンクテキストから取る
-      └ 定例会別ページ（HTML）
-          └ PDF本体
-```
-
-> **CMSのスラッグは信用しない。** 年ラベルとURLスラッグが一致していない例を確認している
-> （「令和7年」のページが `reiwa5_2`、「令和6年」が `reiwa5_1` というように、
-> ページを複製して使い回した結果と思われるずれ方）。年はリンクテキストから取ること。
+- clone 済み: [references/vendors-and-browser.md](./references/vendors-and-browser.md)
+- clone 前（raw URL）: `https://raw.githubusercontent.com/bakumon-mirai/local-mirai-gikai/main/.claude/skills/council-survey/references/vendors-and-browser.md`
