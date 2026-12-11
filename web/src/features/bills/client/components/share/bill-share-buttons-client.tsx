@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { getValidReportUrl } from "@/config/is-placeholder-url";
 import { siteConfig } from "@/config/site.config";
 import { BillShareModal } from "./bill-share-modal";
 
@@ -27,11 +28,12 @@ export function BillShareButtonsClient({
     setIsModalOpen(false);
   };
 
-  // 報告フォームが未設定の場合はボタンを出さない（本家フォームへの誤誘導を防ぐ）
-  const reportUrl = siteConfig.externalLinks.report;
+  // 報告フォームが未設定・プレースホルダ・本家URLの場合はボタンを出さない
+  const reportUrl = getValidReportUrl(siteConfig.externalLinks.report);
 
   const handleReport = () => {
-    window.open(reportUrl, "_blank");
+    if (!reportUrl) return;
+    window.open(reportUrl, "_blank", "noopener,noreferrer");
   };
 
   return (

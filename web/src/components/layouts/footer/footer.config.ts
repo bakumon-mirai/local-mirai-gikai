@@ -1,4 +1,7 @@
-import { isPlaceholderUrl } from "@/config/is-placeholder-url";
+import {
+  getValidReportUrl,
+  isPlaceholderUrl,
+} from "@/config/is-placeholder-url";
 import { siteConfig } from "@/config/site.config";
 import { routes } from "@/lib/routes";
 
@@ -44,11 +47,22 @@ export const primaryLinks: FooterLink[] = [
     : []),
 ];
 
+const validReportUrl = getValidReportUrl(siteConfig.externalLinks.report);
+
 export const policyLinks: FooterPolicyLink[] = [
   {
     label: "よくあるご質問",
     href: "/faq",
   },
+  ...(validReportUrl
+    ? [
+        {
+          label: "問題を報告する",
+          href: validReportUrl,
+          external: true,
+        },
+      ]
+    : []),
   {
     label: "利用規約",
     href: routes.terms(),
