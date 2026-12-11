@@ -17,14 +17,21 @@ const PLACEHOLDER_MARKERS = [
   "example.lg.jp",
 ] as const;
 
-/**
- * 本家（team-mirai）の誤り報告フォームやドメインを誤って流用したまま
- * 地方版で表示してしまう事故を防ぐための除外マーカー。
- */
-const UPSTREAM_REPORT_MARKERS = [
-  "forms.gle/wjxxmt6cv2zdicgg6",
-  "team-mir.ai",
-] as const;
+const UPSTREAM_REPORT_FORM_HOST = "forms.gle";
+const UPSTREAM_REPORT_FORM_PATH = "/wjxxmt6cv2zdicgg6";
+const UPSTREAM_DOMAIN = "team-mir.ai";
+
+function isUpstreamReportUrl(parsed: URL): boolean {
+  const host = parsed.hostname.toLowerCase();
+  if (host === UPSTREAM_DOMAIN || host.endsWith(`.${UPSTREAM_DOMAIN}`)) {
+    return true;
+  }
+  if (host === UPSTREAM_REPORT_FORM_HOST) {
+    const normalizedPath = parsed.pathname.toLowerCase().replace(/\/+$/, "");
+    return normalizedPath === UPSTREAM_REPORT_FORM_PATH;
+  }
+  return false;
+}
 
 export function isPlaceholderUrl(url: string): boolean {
   const trimmed = url.trim();
@@ -47,13 +54,12 @@ export function getValidReportUrl(url: string): string | null {
   if (isPlaceholderUrl(trimmed)) {
     return null;
   }
-  const lowered = trimmed.toLowerCase();
-  if (UPSTREAM_REPORT_MARKERS.some((marker) => lowered.includes(marker))) {
-    return null;
-  }
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return null;
+    }
+    if (isUpstreamReportUrl(parsed)) {
       return null;
     }
     return trimmed;
