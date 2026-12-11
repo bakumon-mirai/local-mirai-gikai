@@ -68,9 +68,7 @@ describe("getValidReportUrl", () => {
   });
 
   it("本家（team-mirai）の報告フォームやドメインは誤誘導防止のため null を返す", () => {
-    expect(
-      getValidReportUrl("https://forms.gle/wJXXMt6cv2ZdiCgg6")
-    ).toBeNull();
+    expect(getValidReportUrl("https://forms.gle/wJXXMt6cv2ZdiCgg6")).toBeNull();
     expect(getValidReportUrl("https://team-mir.ai/contact")).toBeNull();
   });
 
