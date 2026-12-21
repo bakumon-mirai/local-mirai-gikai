@@ -94,7 +94,7 @@
 | 議案のAI解説 | ◯/△/✗ | `features.bills`（Tier 2） | <URL> | |
 | 議案の議論・質疑 | ◯/△/✗ | `features.billDiscussions` | <URL> | |
 | 議決結果の賛否表示 | 会派/個人/なし | `billsConfig.stanceGranularity`（`"faction"` / `"member"` / `"none"`） | <URL> | |
-| 一般質問 | ◯/△/✗ | `features.generalQuestions` | <URL> | |
+| 一般質問 | ◯/△/✗ | `features.generalQuestions` | <URL>（議事公開済みの最新定例会: <例: 令和◯年第◯回>） | |
 | 委員会議事録 | ◯/△/✗ | `features.committeeMinutes` | <URL> | |
 | 首長記者会見 | ◯/△/✗ | `features.pressConferences` | <URL> | |
 | 議員一覧・各議員ページ | ◯/△/✗ | `features.members` / `membersConfig` | <URL> | |

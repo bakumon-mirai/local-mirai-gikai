@@ -81,6 +81,12 @@ gh pr create --base main ...
 「注目議案を選んで」「注目議案を自動設定して」「`is_featured` を判定して」等と依頼されたら、`auto-feature-bills` スキル（[.claude/skills/auto-feature-bills/SKILL.md](.claude/skills/auto-feature-bills/SKILL.md)）を Step 1 から順に実行すること。スキル一覧に出ない場合は SKILL.md を読んでそのまま実行する。
 - DB 更新は必ず対象環境（ローカル / 本番）と判定結果の一覧を提示し、ユーザーの承認を得てから行う。
 
+### 一般質問データの初回作成ルール
+一般質問（`general_questions`）のデータやページを作成する際は、**会議録（質問・答弁の議事）が公開済みの最新定例会**を最初の対象にすること。
+- 直近の定例会で「発言通告書・質問項目（題名と質問者名のみ）」しか公開されておらず会議録が未公開の場合、その定例会で一般質問レコードを作らないこと（題名だけで中身が空のページになるため）。
+- 議案の最新定例会と一般質問の最新定例会が 1〜2 会期ずれていても問題ない（`/questions` やトップページは公開済み一般質問がある最新会期を自動で参照する）。
+- `summary` や `topics[].question_summary` / `answer_summary` に議事内容が入っていない状態で `publish_status: "published"` にしないこと。
+
 ### Linearタスクのステータス管理
 Linear issue ID（例: `MIR-123`）を含むタスクを依頼された場合、以下のタイミングで `/linear` スキルを実行すること：
 - **作業着手時**: `/linear start <issue-id>` でステータスを `In Progress` に更新
