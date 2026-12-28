@@ -110,6 +110,7 @@
 - **オンにするパーツ候補（`features`）:** `bills` / `featuredBills` / `billDiscussions` / `generalQuestions` / `committeeMinutes` / `pressConferences` / `members` / `search` / `aiChat`（LLM API キー設定時）
 - **一般質問の表示形式（`generalQuestions: true` 時）:** テーマ別／議員別の切替（既定） / テーマ別固定 / 議員別固定（ヒアリングして決定）
 - **やり取りの表示形式（下層ページ）:** テンプレート既定（一般質問・委員会のやり取り・記者会見はチャット［吹き出し］形式ベース、議案の議論は要約＋折りたたみ） / 個別希望があれば記載（ヒアリングして決定）
+- **原文の参照先（`generalQuestions` / `committeeMinutes` が `true` の場合）:** 一般質問・委員会質疑はやり取りの要約までを載せ、原文は公式会議録へ案内する。リンク先: <個別の会議録 URL ／ URL が変わりやすい場合は会議録検索のトップ等の変わらない URL>
 - **議員ページ補助設定（`membersConfig`）:** `hasDistricts`（選挙区ありなら `true`、全市一括なら `false`） / `xListUrl`（公開 X リストがあれば設定・任意無料） / `enableReportRss`（無料 RSS/Atom を使う場合のみ `true`）
 - **自治体語彙の目安:** `executiveTitle`（市長・町長・知事等） / `executiveName`（首長氏名の表示有無） / `governmentTerm`（市政・町政・県政等） / `regularSessionMonths`（市区町村 `[3, 6, 9, 12]`・都道府県 `[2, 6, 9, 12]` 等）
 
