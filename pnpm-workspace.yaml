@@ -23,3 +23,9 @@ overrides:
   'sharp@<0.35.5': ^0.35.5
   # dotenv-cli / execa 経由の cross-spawn
   'cross-spawn@>=7 <7.1.1': ^7.1.2
+  # jsdom（テスト用）経由の parse5
+  'parse5@>=8 <8.1.1': ^8.1.1
+  # streamdown（rehype-raw / rehype-katex）経由の parse5 7系。7系に修正版が無いため、
+  # parse5 8系に対応した版へ親ごと寄せる
+  'hast-util-raw@>=9 <9.2.2': ^9.2.2
+  'hast-util-from-html@>=2 <2.1.0': ^2.1.0
