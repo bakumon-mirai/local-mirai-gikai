@@ -28,6 +28,10 @@ type Speech = {
   voiceNo: number;
   speakerLabel: string | null;
   speakerType: SpeakerType;
+  /**
+   * 会議録の原文。raw_text / answer_raw_text と同じく要約の作成・照合用の内部データで、
+   * 画面には出さない。画面に出すのは要約（simpleText 等）と source_url の公式会議録リンクのみ
+   */
   text: string;
 };
 
